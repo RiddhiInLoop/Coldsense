@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-10-02T17:56:51Z",
+  "regressor_architecture": "XGBoost",
+  "classifier_architecture": "XGBoost",
+  "feature_count": 71,
+  "metrics_test": {
+    "regression": {
+      "mae": 2.0362086296081543,
+      "rmse": 3.814622402191162,
+      "r2": 0.9608814716339111
+    },
+    "classification": {
+      "accuracy": 0.9781021897810219,
+      "precision": 0.9835164835164836,
+      "recall": 0.9693877551020409,
+      "f1": 0.975830638047633,
+      "confusion_matrix": [
+        [
+          46,
+          3
+        ],
+        [
+          0,
+          88
+        ]
+      ]
+    }
+  },
+  "intended_use": "Prototype and simulation demonstration of Cold Storage Expiry AI. Requires recalibration before field deployment."
+}

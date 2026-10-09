@@ -1,0 +1,21 @@
+{
+  "total_records": 995,
+  "train_samples": 719,
+  "val_samples": 139,
+  "test_samples": 137,
+  "train_batches": 105,
+  "val_batches": 22,
+  "test_batches": 23,
+  "rsl_days": {
+    "mean": 23.855994436717662,
+    "std": 25.79553923411564,
+    "median": 11.65,
+    "min": 0.0,
+    "max": 88.47
+  },
+  "sellable_ratio": {
+    "sellable": 527,
+    "not_sellable": 192,
+    "sellable_pct": 73.29624478442281
+  }
+}

@@ -1,7 +1,7 @@
 # ColdSense: Multimodal AI-Powered Expiry Prediction System
 
 > **Sub-Module:** Expiry Prediction & Dynamic Shelf-Life Engine  
-> **Author:** Mrudula Pimparwar ([@mrudulap01](https://github.com/mrudulap01))  
+> **Author:** Mrudula Pimparwar ([@mrudulap01](https://github.com/mrudulap01)) , ([@lobhaskul](https://github.com/lobhaskul))
 > **Repository:** [RiddhiInLoop/Coldsense](https://github.com/RiddhiInLoop/Coldsense)  
 > **Branch:** `expiry-prediction-model`
 

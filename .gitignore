@@ -72,3 +72,10 @@ cold_storage_model/synthetic_cold_storage_dataset.csv
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Large zip datasets — too big for GitHub
+friend_banana_images/
+friend_expiry_synthetic/
+*.zip
+*.pt
+*.pth

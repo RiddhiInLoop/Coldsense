@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ColdSense — AI-Powered Smart Cold Storage Management</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg-dark:#0a0e1a;
+  --bg-card:#111827;
+  --bg-card2:#1a2235;
+  --bg-sidebar:#0d1526;
+  --accent:#00bcd4;
+  --accent2:#00e5ff;
+  --accent-green:#00c853;
+  --accent-orange:#ff6d00;
+  --accent-red:#ff1744;
+  --accent-yellow:#ffd600;
+  --text-primary:#e8f4fd;
+  --text-secondary:#8892a4;
+  --text-muted:#4a5568;
+  --border:#1e2d42;
+  --sidebar-w:220px;
+  --header-h:60px;
+}
+body{font-family:'Segoe UI',sans-serif;background:var(--bg-dark);color:var(--text-primary);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:inherit;}
+input,select,textarea{font-family:inherit;}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:#0d1526;}
+::-webkit-scrollbar-thumb{background:#1e3a5f;border-radius:3px;}
+
+/* LOGIN */
+#page-login{display:flex;min-height:100vh;background:linear-gradient(135deg,#0a0e1a 0%,#0d1f3c 50%,#0a1628 100%);position:relative;overflow:hidden;}
+#page-login::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300bcd4' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.login-left{flex:1;display:flex;flex-direction:column;justify-content:center;padding:60px;background:linear-gradient(180deg,rgba(0,188,212,0.05) 0%,rgba(0,0,0,0) 100%);}
+.login-logo{display:flex;align-items:center;gap:12px;margin-bottom:40px;}
+.login-logo .logo-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#00bcd4,#0097a7);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.login-logo .logo-text{font-size:28px;font-weight:700;color:#00e5ff;letter-spacing:1px;}
+.login-tagline{font-size:14px;color:var(--text-secondary);margin-bottom:60px;}
+.login-features{display:flex;flex-direction:column;gap:20px;}
+.login-feature{display:flex;align-items:center;gap:16px;}
+.login-feature-icon{width:44px;height:44px;border-radius:10px;background:rgba(0,188,212,0.1);border:1px solid rgba(0,188,212,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.login-feature-text h4{font-size:14px;color:var(--text-primary);margin-bottom:2px;}
+.login-feature-text p{font-size:12px;color:var(--text-secondary);}
+.login-right{width:420px;display:flex;flex-direction:column;justify-content:center;padding:60px 50px;background:rgba(10,14,26,0.9);backdrop-filter:blur(20px);border-left:1px solid var(--border);}
+.login-right h2{font-size:26px;font-weight:700;margin-bottom:6px;}
+.login-right p{color:var(--text-secondary);font-size:13px;margin-bottom:36px;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-size:12px;color:var(--text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;}
+.form-group input{width:100%;padding:12px 16px;background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;transition:border-color .2s;}
+.form-group input:focus{outline:none;border-color:var(--accent);}
+.form-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+.form-row label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);cursor:pointer;}
+.form-row a{font-size:13px;color:var(--accent);}
+.btn-login{width:100%;padding:13px;background:linear-gradient(135deg,#00bcd4,#0097a7);border:none;border-radius:8px;color:#fff;font-size:15px;font-weight:600;transition:opacity .2s;cursor:pointer;}
+.btn-login:hover{opacity:.9;}
+.login-divider{text-align:center;color:var(--text-muted);font-size:12px;margin:20px 0;position:relative;}
+.login-divider::before,.login-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border);}
+.login-divider::before{left:0;}.login-divider::after{right:0;}
+.login-signup{text-align:center;font-size:13px;color:var(--text-secondary);margin-top:20px;}
+.login-signup a{color:var(--accent);}
+
+/* APP SHELL */
+#app-shell{display:flex;min-height:100vh;}
+#app-shell.hidden{display:none;}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);background:var(--bg-sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:100;}
+.sidebar-logo{padding:18px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);}
+.sidebar-logo .logo-mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#00bcd4,#0097a7);display:flex;align-items:center;justify-content:center;font-size:15px;}
+.sidebar-logo span{font-size:18px;font-weight:700;color:#00e5ff;}
+.sidebar-nav{flex:1;padding:16px 0;overflow-y:auto;}
+.nav-section{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:8px 20px 4px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:13px;color:var(--text-secondary);cursor:pointer;transition:all .15s;border-left:3px solid transparent;}
+.nav-item:hover{background:rgba(0,188,212,0.06);color:var(--text-primary);}
+.nav-item.active{background:rgba(0,188,212,0.1);color:var(--accent);border-left-color:var(--accent);font-weight:600;}
+.nav-item .nav-icon{font-size:16px;width:20px;text-align:center;}
+.sidebar-footer{padding:16px 20px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#00bcd4,#0097a7);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+.user-info{flex:1;}
+.user-info .user-name{font-size:13px;font-weight:600;}
+.user-info .user-role{font-size:11px;color:var(--text-secondary);}
+
+/* MAIN */
+.main-area{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{height:var(--header-h);background:var(--bg-card);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;position:sticky;top:0;z-index:50;}
+.topbar-search{flex:1;max-width:360px;display:flex;align-items:center;gap:8px;background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;}
+.topbar-search input{background:none;border:none;color:var(--text-primary);font-size:13px;outline:none;flex:1;}
+.topbar-search input::placeholder{color:var(--text-muted);}
+.topbar-right{display:flex;align-items:center;gap:14px;margin-left:auto;}
+.topbar-btn{width:36px;height:36px;border-radius:8px;background:var(--bg-card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;position:relative;}
+.notif-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:var(--accent-red);border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.topbar-user{display:flex;align-items:center;gap:8px;cursor:pointer;}
+.topbar-user .user-avatar{width:34px;height:34px;}
+.topbar-user span{font-size:13px;font-weight:600;}
+.page-content{flex:1;padding:24px;overflow-y:auto;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* SHARED COMPONENTS */
+.page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+.page-title{font-size:22px;font-weight:700;}
+.page-sub{font-size:13px;color:var(--text-secondary);margin-top:2px;}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.card-title{font-size:13px;color:var(--text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.kpi-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;}
+.kpi-label{font-size:12px;color:var(--text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;}
+.kpi-value{font-size:28px;font-weight:700;margin-bottom:4px;}
+.kpi-change{font-size:12px;}
+.kpi-change.up{color:var(--accent-green);}.kpi-change.down{color:var(--accent-red);}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.badge-green{background:rgba(0,200,83,0.15);color:#00c853;}
+.badge-red{background:rgba(255,23,68,0.15);color:#ff1744;}
+.badge-orange{background:rgba(255,109,0,0.15);color:#ff6d00;}
+.badge-yellow{background:rgba(255,214,0,0.15);color:#ffd600;}
+.badge-blue{background:rgba(0,188,212,0.15);color:#00bcd4;}
+.badge-gray{background:rgba(100,100,120,0.2);color:#8892a4;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.grid-2-1{display:grid;grid-template-columns:2fr 1fr;gap:16px;}
+.grid-1-2{display:grid;grid-template-columns:1fr 2fr;gap:16px;}
+.cs-table{width:100%;border-collapse:collapse;}
+.cs-table th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary);padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;background:var(--bg-card2);}
+.cs-table td{padding:11px 14px;border-bottom:1px solid rgba(30,45,66,0.5);font-size:13px;}
+.cs-table tr:hover td{background:rgba(0,188,212,0.03);}
+.btn{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;border:none;transition:all .15s;cursor:pointer;}
+.btn-primary{background:linear-gradient(135deg,#00bcd4,#0097a7);color:#fff;}
+.btn-primary:hover{opacity:.9;}
+.btn-outline{background:transparent;border:1px solid var(--accent);color:var(--accent);}
+.btn-outline:hover{background:rgba(0,188,212,0.1);}
+.btn-sm{padding:6px 14px;font-size:12px;}
+.btn-danger{background:rgba(255,23,68,0.15);border:1px solid rgba(255,23,68,0.3);color:#ff1744;}
+.cs-input{padding:10px 14px;background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:13px;width:100%;transition:border-color .2s;}
+.cs-input:focus{outline:none;border-color:var(--accent);}
+.cs-select{padding:9px 14px;background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:13px;appearance:none;cursor:pointer;}
+.cs-label{font-size:12px;color:var(--text-secondary);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:.5px;}
+.alert-item{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:8px;margin-bottom:8px;border:1px solid transparent;}
+.alert-item.high{background:rgba(255,23,68,0.08);border-color:rgba(255,23,68,0.2);}
+.alert-item.medium{background:rgba(255,109,0,0.08);border-color:rgba(255,109,0,0.2);}
+.alert-item.low{background:rgba(255,214,0,0.08);border-color:rgba(255,214,0,0.2);}
+.alert-item.info{background:rgba(0,188,212,0.08);border-color:rgba(0,188,212,0.2);}
+.alert-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.high .alert-dot{background:#ff1744;}.medium .alert-dot{background:#ff6d00;}
+.low .alert-dot{background:#ffd600;}.info .alert-dot{background:#00bcd4;}
+.alert-content{flex:1;}
+.alert-title{font-size:13px;font-weight:600;margin-bottom:2px;}
+.alert-desc{font-size:12px;color:var(--text-secondary);}
+.alert-time{font-size:11px;color:var(--text-muted);}
+.progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:3px;transition:width .3s;}
+.progress-green .progress-fill{background:#00c853;}
+.progress-yellow .progress-fill{background:#ffd600;}
+.progress-red .progress-fill{background:#ff1744;}
+.progress-blue .progress-fill{background:#00bcd4;}
+.sensor-val{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);}
+.sensor-val:last-child{border-bottom:none;}
+.sensor-val .sv-label{font-size:12px;color:var(--text-secondary);}
+.sensor-val .sv-value{font-size:14px;font-weight:600;}
+.sensor-val .sv-status{font-size:11px;color:var(--accent-green);}
+.cold-room-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(30,45,66,0.5);}
+.cold-room-row:last-child{border-bottom:none;}
+.cr-name{font-size:13px;font-weight:600;}
+.cr-stats{display:flex;gap:16px;}
+.cr-stat{text-align:center;}
+.cr-stat .val{font-size:14px;font-weight:700;color:var(--accent);}
+.cr-stat .lbl{font-size:10px;color:var(--text-secondary);}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:20px;}
+.tab{padding:10px 18px;font-size:13px;cursor:pointer;color:var(--text-secondary);border-bottom:2px solid transparent;transition:all .15s;}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.tab:hover:not(.active){color:var(--text-primary);}
+.sensor-status-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.sensor-card{background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.sensor-card .sc-label{font-size:11px;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;}
+.sensor-card .sc-value{font-size:20px;font-weight:700;margin-bottom:2px;}
+.sensor-card .sc-status{font-size:12px;}
+.track-card{background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.track-card h3{font-size:15px;font-weight:700;margin-bottom:4px;}
+.track-card .track-sub{font-size:12px;color:var(--text-secondary);margin-bottom:16px;}
+.track-feature{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px;color:var(--text-secondary);}
+.track-feature::before{content:'✓';color:var(--accent-green);font-weight:700;}
+.big-metric{text-align:center;padding:20px;background:var(--bg-card2);border-radius:12px;border:1px solid var(--border);}
+.big-metric .metric-val{font-size:42px;font-weight:700;line-height:1;}
+.big-metric .metric-label{font-size:12px;color:var(--text-secondary);margin-top:6px;}
+.chart-container{position:relative;height:200px;}
+canvas{max-height:100%;}
+.report-card{background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.report-card h4{font-size:13px;font-weight:700;margin-bottom:4px;}
+.report-card p{font-size:12px;color:var(--text-secondary);margin-bottom:12px;}
+.spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;display:inline-block;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.pulse{animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.6;}}
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,1fr);}.grid-2-1,.grid-1-2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="page-login">
+  <div class="login-left">
+    <div class="login-logo">
+      <div class="logo-icon">❄️</div>
+      <div class="logo-text">ColdSense</div>
+    </div>
+    <p class="login-tagline">AI-Powered Smart Cold Storage Management</p>
+    <div class="login-features">
+      <div class="login-feature">
+        <div class="login-feature-icon">📊</div>
+        <div class="login-feature-text"><h4>Monitor</h4><p>Real-time cold room sensor tracking</p></div>
+      </div>
+      <div class="login-feature">
+        <div class="login-feature-icon">🤖</div>
+        <div class="login-feature-text"><h4>Predict</h4><p>AI-powered freshness &amp; expiry forecasting</p></div>
+      </div>
+      <div class="login-feature">
+        <div class="login-feature-icon">🛡️</div>
+        <div class="login-feature-text"><h4>Preserve</h4><p>Proactive alerts before spoilage occurs</p></div>
+      </div>
+      <div class="login-feature">
+        <div class="login-feature-icon">💰</div>
+        <div class="login-feature-text"><h4>Reduce Losses</h4><p>Minimise waste with data-driven decisions</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="login-right">
+    <h2>Welcome Back</h2>
+    <p>Login to your ColdSense account</p>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="Enter your email" value="admin@coldsense.ai"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="Enter your password" value="••••••••"/>
+    </div>
+    <div class="form-row">
+      <label><input type="checkbox" checked/> Remember me</label>
+      <a href="#">Forgot password?</a>
+    </div>
+    <button class="btn-login" onclick="doLogin()">Login</button>
+    <div class="login-divider">or</div>
+    <div class="login-signup">Don't have an account? <a href="#">Sign up</a></div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app-shell" class="hidden">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">❄️</div>
+      <span>ColdSense</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Main</div>
+      <div class="nav-item" id="nav-dashboard" onclick="nav('dashboard')">
+        <span class="nav-icon">📊</span> Dashboard
+      </div>
+      <div class="nav-item" id="nav-inventory" onclick="nav('inventory')">
+        <span class="nav-icon">📦</span> Inventory
+      </div>
+      <div class="nav-item" id="nav-coldrooms" onclick="nav('coldrooms')">
+        <span class="nav-icon">🌡️</span> Cold Rooms
+      </div>
+      <div class="nav-section">AI</div>
+      <div class="nav-item" id="nav-ai-insights" onclick="nav('ai-insights')">
+        <span class="nav-icon">🤖</span> AI Insights
+      </div>
+      <div class="nav-item" id="nav-track-a" onclick="nav('track-a')">
+        <span class="nav-icon">🍎</span> Cold Storage AI
+      </div>
+      <div class="nav-item" id="nav-track-b" onclick="nav('track-b')">
+        <span class="nav-icon">🍌</span> Banana Ripeness
+      </div>
+      <div class="nav-section">Operations</div>
+      <div class="nav-item" id="nav-alerts" onclick="nav('alerts')">
+        <span class="nav-icon">🔔</span> Alerts
+        <span class="badge badge-red" style="margin-left:auto;font-size:10px;" id="alerts-badge">3</span>
+      </div>
+      <div class="nav-item" id="nav-analytics" onclick="nav('analytics')">
+        <span class="nav-icon">📈</span> Analytics
+      </div>
+      <div class="nav-item" id="nav-reports" onclick="nav('reports')">
+        <span class="nav-icon">📋</span> Reports
+      </div>
+      <div class="nav-section">System</div>
+      <div class="nav-item" id="nav-settings" onclick="nav('settings')">
+        <span class="nav-icon">⚙️</span> Settings
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-avatar">A</div>
+      <div class="user-info">
+        <div class="user-name">Admin</div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-area">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input placeholder="Search batches, products, sensors..." id="topbar-search-input"/>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-primary btn-sm" onclick="nav('register')">+ Register Batch</button>
+        <div class="topbar-btn" onclick="nav('alerts')" style="cursor:pointer;">
+          🔔<span class="notif-badge" id="topbar-notif-badge">3</span>
+        </div>
+        <div class="topbar-btn" onclick="toggleThemeHint()" title="Theme toggle (demo)">🌙</div>
+        <div class="topbar-user" onclick="nav('settings')">
+          <div class="user-avatar">A</div>
+          <span>Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGES -->
+    <div class="page-content">
+
+      <!-- ==================== DASHBOARD ==================== -->
+      <div class="page active" id="pg-dashboard">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Dashboard</div>
+            <div class="page-sub">Overview of your cold storage operations</div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <select class="cs-select" id="dash-range">
+              <option>Last 24 hours</option><option>Last 7 days</option><option>Last 30 days</option>
+            </select>
+            <button class="btn btn-outline btn-sm" onclick="exportDash()">↓ Export</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Batches</div>
+            <div class="kpi-value" style="color:#00bcd4;">248</div>
+            <div class="kpi-change up">↑ 12 today</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Safe Batches</div>
+            <div class="kpi-value" style="color:#00c853;">197</div>
+            <div class="kpi-change up">↑ 79.4%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">At Risk</div>
+            <div class="kpi-value" style="color:#ff6d00;">31</div>
+            <div class="kpi-change down">↑ 4 since yesterday</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Expected Loss</div>
+            <div class="kpi-value" style="color:#ff1744;">₹1,24,500</div>
+            <div class="kpi-change down">↑ Needs attention</div>
+          </div>
+        </div>
+
+        <div class="grid-2-1">
+          <div>
+            <div class="card" style="margin-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <div class="card-title" style="margin:0;">Cold Room Status</div>
+                <span class="badge badge-green">All Online</span>
+              </div>
+              <div class="cold-room-row">
+                <div>
+                  <div class="cr-name">Cold Room 01</div>
+                  <div class="badge badge-green" style="font-size:10px;margin-top:2px;">● Online</div>
+                </div>
+                <div class="cr-stats">
+                  <div class="cr-stat"><div class="val" id="db-cr1-temp">11.8°C</div><div class="lbl">Temp</div></div>
+                  <div class="cr-stat"><div class="val" id="db-cr1-hum">88.3%</div><div class="lbl">Humidity</div></div>
+                  <div class="cr-stat"><div class="val">Normal</div><div class="lbl">Status</div></div>
+                </div>
+              </div>
+              <div class="cold-room-row">
+                <div>
+                  <div class="cr-name">Cold Room 02</div>
+                  <div class="badge badge-green" style="font-size:10px;margin-top:2px;">● Online</div>
+                </div>
+                <div class="cr-stats">
+                  <div class="cr-stat"><div class="val" id="db-cr2-temp">2.1°C</div><div class="lbl">Temp</div></div>
+                  <div class="cr-stat"><div class="val" id="db-cr2-hum">91.2%</div><div class="lbl">Humidity</div></div>
+                  <div class="cr-stat"><div class="val">Normal</div><div class="lbl">Status</div></div>
+                </div>
+              </div>
+              <div class="cold-room-row">
+                <div>
+                  <div class="cr-name">Cold Room 03</div>
+                  <div class="badge badge-yellow" style="font-size:10px;margin-top:2px;">⚠ Warning</div>
+                </div>
+                <div class="cr-stats">
+                  <div class="cr-stat"><div class="val" style="color:#ff6d00;" id="db-cr3-temp">15.4°C</div><div class="lbl">Temp</div></div>
+                  <div class="cr-stat"><div class="val" id="db-cr3-hum">78.5%</div><div class="lbl">Humidity</div></div>
+                  <div class="cr-stat"><div class="val" style="color:#ff6d00;">High Temp</div><div class="lbl">Status</div></div>
+                </div>
+              </div>
+              <div class="cold-room-row">
+                <div>
+                  <div class="cr-name">Sensor Network</div>
+                  <div class="badge badge-green" style="font-size:10px;margin-top:2px;">● Online</div>
+                </div>
+                <div class="cr-stats">
+                  <div class="cr-stat"><div class="val">24/24</div><div class="lbl">Active</div></div>
+                  <div class="cr-stat"><div class="val">100%</div><div class="lbl">Uptime</div></div>
+                  <div class="cr-stat"><div class="val">OK</div><div class="lbl">Status</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <div class="card-title" style="margin:0;">Temperature &amp; Humidity (Live)</div>
+                <div style="display:flex;gap:12px;font-size:11px;">
+                  <span style="color:#00bcd4;">— Temperature</span>
+                  <span style="color:#ff6d00;">— Humidity</span>
+                </div>
+              </div>
+              <div class="chart-container"><canvas id="chart-dash-temp"></canvas></div>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:16px;">
+              <div class="card-title" style="margin-bottom:14px;">Recent Alerts</div>
+              <div class="alert-item high">
+                <div class="alert-dot"></div>
+                <div class="alert-content">
+                  <div class="alert-title">High spoilage risk — Batch B024</div>
+                  <div class="alert-desc">Risk score 0.82, immediate action required</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;">
+                  <div class="alert-time">2 mins ago</div>
+                  <button class="btn btn-danger btn-sm" onclick="nav('alerts')">View</button>
+                </div>
+              </div>
+              <div class="alert-item medium">
+                <div class="alert-dot"></div>
+                <div class="alert-content">
+                  <div class="alert-title">Temperature exceeded — Cold Room 03</div>
+                  <div class="alert-desc">15.4°C detected, above threshold</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;">
+                  <div class="alert-time">18 mins ago</div>
+                  <button class="btn btn-outline btn-sm" onclick="nav('coldrooms')">View</button>
+                </div>
+              </div>
+              <div class="alert-item low">
+                <div class="alert-dot"></div>
+                <div class="alert-content">
+                  <div class="alert-title">Expiry approaching — Batch B018</div>
+                  <div class="alert-desc">2.1 days remaining, plan dispatch</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;">
+                  <div class="alert-time">1 hour ago</div>
+                  <button class="btn btn-outline btn-sm" onclick="nav('inventory')">View</button>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:14px;">Product Distribution</div>
+              <div style="display:flex;align-items:center;gap:20px;">
+                <div style="position:relative;width:100px;height:100px;">
+                  <canvas id="chart-product-dist"></canvas>
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                    <span style="font-size:18px;font-weight:700;">248</span>
+                    <span style="font-size:10px;color:var(--text-secondary);">Batches</span>
+                  </div>
+                </div>
+                <div style="flex:1;">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span>🍌 Banana</span><span style="color:var(--accent);">28%</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span>🍎 Apple</span><span style="color:var(--accent);">16%</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span>🥭 Mango</span><span style="color:var(--accent);">15%</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span>🍊 Orange</span><span style="color:var(--accent);">27%</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;"><span>🍅 Others</span><span style="color:var(--accent);">14%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== REGISTER BATCH ==================== -->
+      <div class="page" id="pg-register">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Register New Batch</div>
+            <div class="page-sub">Add a new product batch to the system</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="nav('inventory')">← Back to Inventory</button>
+        </div>
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:20px;">Batch Information</div>
+            <div class="grid-2" style="gap:16px;margin-bottom:16px;">
+              <div>
+                <label class="cs-label">Product *</label>
+                <select class="cs-select" id="reg-product" style="width:100%;" onchange="updateRegPreview()">
+                  <option value="">Select Product</option>
+                  <option value="Banana">🍌 Banana</option>
+                  <option value="Apple">🍎 Apple</option>
+                  <option value="Mango">🥭 Mango</option>
+                  <option value="Tomato">🍅 Tomato</option>
+                  <option value="Orange">🍊 Orange</option>
+                  <option value="Grapes">🍇 Grapes</option>
+                  <option value="Lemon">🍋 Lemon</option>
+                  <option value="Papaya">🧡 Papaya</option>
+                  <option value="Plum">🟣 Plum</option>
+                  <option value="Litchi">🔴 Litchi</option>
+                  <option value="Jackfruit">🟡 Jackfruit</option>
+                </select>
+              </div>
+              <div>
+                <label class="cs-label">Batch ID *</label>
+                <input class="cs-input" id="reg-batch-id" placeholder="e.g. BATCH-2026-0001" value="BATCH-2026-001"/>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:16px;margin-bottom:16px;">
+              <div>
+                <label class="cs-label">Quantity</label>
+                <input class="cs-input" id="reg-qty" placeholder="e.g. 500" value="500"/>
+              </div>
+              <div>
+                <label class="cs-label">Unit</label>
+                <select class="cs-select" id="reg-unit" style="width:100%;">
+                  <option>kg</option><option>boxes</option><option>units</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:16px;margin-bottom:16px;">
+              <div>
+                <label class="cs-label">Harvest / Arrival Date</label>
+                <input class="cs-input" id="reg-harvest" type="date" value="2026-10-08"/>
+              </div>
+              <div>
+                <label class="cs-label">Supplier</label>
+                <input class="cs-input" id="reg-supplier" placeholder="Supplier name" value="ABC Foods"/>
+              </div>
+            </div>
+            <div style="margin-bottom:16px;">
+              <label class="cs-label">Initial Condition</label>
+              <select class="cs-select" id="reg-condition" style="width:100%;">
+                <option>Good</option><option>Fair</option><option>Poor</option>
+              </select>
+            </div>
+            <div style="margin-bottom:20px;">
+              <label class="cs-label">Photo (optional — banana image AI)</label>
+              <div style="border:2px dashed var(--border);border-radius:8px;padding:20px;text-align:center;color:var(--text-secondary);font-size:13px;cursor:pointer;" onclick="document.getElementById('reg-photo-input').click()">
+                📷 Drag &amp; drop or click to upload image<br/>
+                <span style="font-size:11px;">Used for banana image-based expiry estimation</span>
+                <input type="file" id="reg-photo-input" accept="image/*" style="display:none;" onchange="onPhotoSelected(this)"/>
+              </div>
+              <div id="reg-photo-name" style="font-size:12px;color:var(--accent);margin-top:6px;"></div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" id="reg-submit-btn" onclick="registerBatch()">
+              Register Batch
+            </button>
+            <div id="reg-error" style="margin-top:10px;font-size:13px;color:#ff1744;display:none;"></div>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:16px;text-align:center;">
+              <div id="reg-preview-emoji" style="font-size:64px;margin-bottom:10px;">📦</div>
+              <div id="reg-preview-name" style="font-size:18px;font-weight:700;margin-bottom:6px;">Select a product</div>
+              <div id="reg-preview-batch" style="font-size:13px;color:var(--text-secondary);">Batch ID will appear here</div>
+            </div>
+            <div class="card" id="reg-result" style="display:none;">
+              <div style="text-align:center;margin-bottom:16px;">
+                <span class="badge badge-green" style="font-size:14px;padding:8px 20px;">✅ Batch Registered</span>
+              </div>
+              <div class="card-title">Predicted Shelf Life</div>
+              <div id="reg-shelf-life" style="font-size:32px;font-weight:700;color:#00bcd4;margin:8px 0;">-- days</div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;">Estimated expiry date</div>
+              <div id="reg-expiry-date" style="font-size:14px;font-weight:600;color:var(--accent-green);">--</div>
+              <div id="reg-basis" style="font-size:11px;color:var(--text-muted);margin-top:6px;"></div>
+              <div style="margin-top:16px;display:flex;gap:10px;">
+                <button class="btn btn-primary btn-sm" style="flex:1;" onclick="nav('inventory')">View in Inventory</button>
+                <button class="btn btn-outline btn-sm" style="flex:1;" onclick="clearRegister()">New Batch</button>
+              </div>
+            </div>
+            <div class="card" style="margin-top:16px;background:rgba(0,188,212,0.04);border-color:rgba(0,188,212,0.15);">
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
+                <div style="font-weight:600;color:var(--accent);margin-bottom:6px;">ℹ️ How routing works</div>
+                <div>🍌 <strong>Banana + photo</strong> → Image AI (real data)</div>
+                <div>🍎 <strong>Apple/Tomato + harvest date</strong> → Synthetic expiry model</div>
+                <div>📦 <strong>All others</strong> → Reference lookup (L_ref table)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== INVENTORY ==================== -->
+      <div class="page" id="pg-inventory">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Inventory</div>
+            <div class="page-sub">All registered product batches</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="nav('register')">+ Register New Batch</button>
+        </div>
+        <div class="card">
+          <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+            <input class="cs-input" id="inv-search" placeholder="🔍 Search batches..." style="max-width:240px;" oninput="filterInventory()"/>
+            <select class="cs-select" id="inv-filter-product" onchange="filterInventory()">
+              <option value="">All Products</option>
+              <option>Banana</option><option>Apple</option><option>Mango</option>
+              <option>Tomato</option><option>Orange</option><option>Grapes</option>
+            </select>
+            <select class="cs-select" id="inv-filter-status" onchange="filterInventory()">
+              <option value="">All Status</option>
+              <option>SAFE</option><option>MONITOR</option><option>AT RISK</option>
+            </select>
+          </div>
+          <table class="cs-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Batch ID</th><th>Product</th><th>Quantity</th>
+                <th>Expiry Date</th><th>Freshness</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="inv-tbody">
+              <tr><td colspan="8" style="text-align:center;color:var(--text-secondary);padding:30px;">Loading inventory...</td></tr>
+            </tbody>
+          </table>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:13px;color:var(--text-secondary);">
+            <span id="inv-count">Showing 0 batches</span>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-outline btn-sm" onclick="invPage(-1)">‹</button>
+              <button class="btn btn-primary btn-sm" id="inv-page-btn">1</button>
+              <button class="btn btn-outline btn-sm" onclick="invPage(1)">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== BATCH DETAILS ==================== -->
+      <div class="page" id="pg-batches">
+        <div class="page-header">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <button class="btn btn-outline btn-sm" onclick="nav('inventory')">← Back</button>
+            <div>
+              <div class="page-title" id="batch-detail-title">Batch Details</div>
+              <div class="page-sub" id="batch-detail-sub">
+                <span id="bd-qty">--</span> &nbsp;|&nbsp; Storage: <span id="bd-age">--</span> &nbsp;|&nbsp;
+                <span class="badge badge-green" id="bd-status-badge">SAFE</span>
+                <span class="badge badge-blue" style="margin-left:6px;">AI MONITORED</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="bd-run-ai-btn" onclick="runBatchAI()">▶ Run AI Analysis</button>
+        </div>
+
+        <div class="tabs">
+          <div class="tab active" id="btab-overview" onclick="switchBatchTab('overview')">Overview</div>
+          <div class="tab" id="btab-environment" onclick="switchBatchTab('environment')">Environment</div>
+          <div class="tab" id="btab-ai" onclick="switchBatchTab('ai')">AI Predictions</div>
+          <div class="tab" id="btab-financial" onclick="switchBatchTab('financial')">Financial</div>
+          <div class="tab" id="btab-history" onclick="switchBatchTab('history')">History</div>
+        </div>
+
+        <div id="btab-content-overview">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:16px;">Expiry Intelligence</div>
+              <div class="grid-2">
+                <div>
+                  <div style="font-size:12px;color:var(--text-secondary);">Predicted shelf life</div>
+                  <div style="font-size:24px;font-weight:700;color:#00bcd4;margin:4px 0;" id="bd-shelf-life">-- days</div>
+                  <div style="font-size:12px;color:var(--text-secondary);">Predicted expiry</div>
+                  <div style="font-size:16px;font-weight:600;color:#00c853;margin:4px 0;" id="bd-expiry-date">--</div>
+                  <div style="font-size:12px;color:var(--text-secondary);">Days remaining</div>
+                  <div style="font-size:20px;font-weight:700;color:var(--text-primary);margin:4px 0;" id="bd-days-remaining">--</div>
+                </div>
+                <div style="text-align:center;">
+                  <div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;">AI Freshness</div>
+                  <div style="font-size:42px;font-weight:700;color:#00c853;" id="bd-freshness-pct">--%</div>
+                  <span class="badge badge-green" id="bd-freshness-badge">--</span>
+                </div>
+              </div>
+              <div style="margin-top:16px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+                  <span style="color:var(--text-secondary);">Freshness Index</span><span id="bd-fresh-lbl">--%</span>
+                </div>
+                <div class="progress-bar progress-green"><div class="progress-fill" id="bd-fresh-bar" style="width:0%"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin:8px 0 6px;">
+                  <span style="color:var(--text-secondary);">Spoilage Risk</span><span id="bd-risk-lbl">--</span>
+                </div>
+                <div class="progress-bar progress-green"><div class="progress-fill" id="bd-risk-bar" style="width:0%"></div></div>
+              </div>
+              <div style="margin-top:16px;font-size:12px;color:var(--text-muted);background:rgba(255,109,0,0.04);border:1px solid rgba(255,109,0,0.1);border-radius:6px;padding:8px;" id="bd-action-note">Click "Run AI Analysis" to get live predictions.</div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:16px;">Storage Conditions</div>
+              <div class="sensor-val"><span class="sv-label">🌡️ Temperature</span><span class="sv-value" id="bd-temp">--</span><span class="sv-status">Simulated</span></div>
+              <div class="sensor-val"><span class="sv-label">💧 Humidity</span><span class="sv-value" id="bd-hum">--</span><span class="sv-status">Simulated</span></div>
+              <div class="sensor-val"><span class="sv-label">🚪 Door Events</span><span class="sv-value">3</span><span class="sv-status">Today</span></div>
+              <div class="sensor-val"><span class="sv-label">❄️ Chilling Risk</span><span class="sv-value" id="bd-chill">--</span><span class="sv-status" id="bd-chill-status">--</span></div>
+              <div style="margin-top:16px;background:var(--bg-card2);border-radius:8px;padding:12px;">
+                <div class="card-title" style="margin-bottom:10px;">Financial Impact</div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
+                  <span style="color:var(--text-secondary);">Inventory Value</span><span id="bd-inv-value" style="color:#00c853;">--</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
+                  <span style="color:var(--text-secondary);">Expected Loss</span><span id="bd-exp-loss" style="color:#ff6d00;">--</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;">
+                  <span style="color:var(--text-secondary);">Potential Recovery</span><span id="bd-recovery" style="color:#00bcd4;">--</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="btab-content-environment" style="display:none;">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">Temperature History (72h)</div>
+            <div class="chart-container"><canvas id="chart-batch-temp"></canvas></div>
+          </div>
+        </div>
+
+        <div id="btab-content-ai" style="display:none;">
+          <div class="card" id="btab-ai-content">
+            <div style="color:var(--text-secondary);font-size:13px;">Click "Run AI Analysis" button above to get live Track A predictions for this batch.</div>
+          </div>
+        </div>
+
+        <div id="btab-content-financial" style="display:none;">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:14px;">Financial Summary</div>
+              <div class="sensor-val"><span class="sv-label">Batch Value</span><span class="sv-value" id="fin-batch-val">--</span></div>
+              <div class="sensor-val"><span class="sv-label">Spoilage Loss Est.</span><span class="sv-value" id="fin-spoilage-loss">--</span></div>
+              <div class="sensor-val"><span class="sv-label">Recovery Value</span><span class="sv-value" id="fin-recovery">--</span></div>
+              <div class="sensor-val"><span class="sv-label">Days to Dispatch</span><span class="sv-value" id="fin-dispatch">--</span></div>
+            </div>
+            <div class="card">
+              <div style="font-size:13px;color:var(--text-secondary);">Financials are calculated from AI predictions. Run AI Analysis first.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="btab-content-history" style="display:none;">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">Batch Activity History</div>
+            <div id="bd-history-list" style="font-size:13px;color:var(--text-secondary);">No history yet. History is recorded after each AI analysis run.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== COLD ROOMS ==================== -->
+      <div class="page" id="pg-coldrooms">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Cold Room Monitoring</div>
+            <div class="page-sub">Live simulated sensor data — updates every 3 seconds</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge badge-blue pulse">● Live Simulation</span>
+            <select class="cs-select" id="cr-room-select" onchange="switchColdRoom(this.value)">
+              <option value="1">Cold Room 01</option>
+              <option value="2">Cold Room 02</option>
+              <option value="3">Cold Room 03</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live sensor cards -->
+        <div class="sensor-status-grid" style="margin-bottom:20px;">
+          <div class="sensor-card">
+            <div class="sc-label">🌡️ Temperature</div>
+            <div class="sc-value" id="cr-live-temp" style="color:#00bcd4;">--</div>
+            <div class="sc-status" id="cr-live-temp-status"><span class="badge badge-green">Normal</span></div>
+          </div>
+          <div class="sensor-card">
+            <div class="sc-label">💧 Humidity</div>
+            <div class="sc-value" id="cr-live-hum" style="color:#00bcd4;">--</div>
+            <div class="sc-status" id="cr-live-hum-status"><span class="badge badge-green">Normal</span></div>
+          </div>
+          <div class="sensor-card">
+            <div class="sc-label">🚪 Door Status</div>
+            <div class="sc-value" id="cr-live-door" style="color:#ffd600;">Closed</div>
+            <div class="sc-status"><span class="badge badge-green">Normal</span></div>
+          </div>
+          <div class="sensor-card">
+            <div class="sc-label">🧪 VOC Sensor</div>
+            <div class="sc-value" id="cr-live-voc" style="color:#ff6d00;">--</div>
+            <div class="sc-status" id="cr-live-voc-status"><span class="badge badge-yellow">Elevated</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <div class="card-title" style="margin:0;">Temperature (°C) — Live</div>
+              <span style="font-size:11px;color:var(--text-secondary);" id="cr-last-update">--</span>
+            </div>
+            <div class="chart-container"><canvas id="chart-cr-temp"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">Humidity (%) — Live</div>
+            <div class="chart-container"><canvas id="chart-cr-hum"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px;">Individual Sensor Status</div>
+          <div class="sensor-status-grid">
+            <div class="sensor-card">
+              <div class="sc-label">BME280 — Temp/Hum</div>
+              <div class="sc-value" id="cr-bme-val" style="font-size:15px;">--</div>
+              <div class="badge badge-green" style="font-size:10px;">● Online</div>
+            </div>
+            <div class="sensor-card">
+              <div class="sc-label">Door Reed Switch</div>
+              <div class="sc-value" id="cr-door-val" style="font-size:15px;">Closed</div>
+              <div class="badge badge-green" style="font-size:10px;">● Online</div>
+            </div>
+            <div class="sensor-card">
+              <div class="sc-label">MQ / TGS VOC</div>
+              <div class="sc-value" id="cr-voc-val" style="font-size:15px;">--</div>
+              <div class="badge badge-green" style="font-size:10px;">● Online</div>
+            </div>
+            <div class="sensor-card">
+              <div class="sc-label">Motion PIR</div>
+              <div class="sc-value" style="font-size:15px;">No Motion</div>
+              <div class="badge badge-gray" style="font-size:10px;">● Standby</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== AI INSIGHTS ==================== -->
+      <div class="page" id="pg-ai-insights">
+        <div class="page-header">
+          <div>
+            <div class="page-title">AI Intelligence</div>
+            <div class="page-sub">Two-track AI system overview</div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="track-card" style="border-color:rgba(0,188,212,0.3);">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <span style="font-size:24px;">🌡️</span>
+              <div>
+                <h3 style="color:#00bcd4;">Track A: Cold-Storage AI</h3>
+                <div class="track-sub">11 Fruits • Synthetic Simulation Basis</div>
+              </div>
+            </div>
+            <div style="margin-bottom:16px;">
+              <div class="track-feature">Freshness Prediction (0–100%)</div>
+              <div class="track-feature">Remaining Shelf Life (days)</div>
+              <div class="track-feature">Spoilage Risk Score</div>
+              <div class="track-feature">11 Fruit Models</div>
+              <div class="track-feature">Cold Storage &amp; IoT Data</div>
+            </div>
+            <div style="background:rgba(0,188,212,0.05);border:1px solid rgba(0,188,212,0.15);border-radius:8px;padding:12px;font-size:12px;color:var(--text-secondary);margin-bottom:16px;">
+              ⚠️ Evidence-constrained synthetic simulation. Not real-world validated.
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="nav('track-a')">View Details →</button>
+          </div>
+          <div class="track-card" style="border-color:rgba(255,214,0,0.3);">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <span style="font-size:24px;">🍌</span>
+              <div>
+                <h3 style="color:#ffd600;">Track B: Banana Ripeness AI</h3>
+                <div class="track-sub">Real Sensor Dataset • University of Bath</div>
+              </div>
+            </div>
+            <div style="margin-bottom:16px;">
+              <div class="track-feature">Real Sensor Dataset (26,885 obs)</div>
+              <div class="track-feature">Ripeness Stages 1–5</div>
+              <div class="track-feature">Random Forest Model</div>
+              <div class="track-feature">Spectral + Environmental Data</div>
+              <div class="track-feature">GroupKFold Accuracy ~98.03%</div>
+            </div>
+            <div style="background:rgba(0,200,83,0.05);border:1px solid rgba(0,200,83,0.15);border-radius:8px;padding:12px;font-size:12px;color:var(--text-secondary);margin-bottom:16px;">
+              ✅ Validated on real University of Bath banana sensor data.
+            </div>
+            <button class="btn btn-outline" style="width:100%;border-color:#ffd600;color:#ffd600;" onclick="nav('track-b')">View Details →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px;">Quick Predict — Track A (Cold Storage AI)</div>
+          <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;">
+            <div style="flex:1;min-width:120px;">
+              <label class="cs-label">Product</label>
+              <select class="cs-select" id="ins-product" style="width:100%;">
+                <option value="Apple">Apple</option>
+                <option value="Banana">Banana</option>
+                <option value="Mango">Mango</option>
+                <option value="Tomato">Tomato</option>
+                <option value="Orange">Orange</option>
+                <option value="Grapes">Grapes</option>
+                <option value="Lemon">Lemon</option>
+              </select>
+            </div>
+            <div style="flex:1;min-width:100px;">
+              <label class="cs-label">Temperature (°C)</label>
+              <input class="cs-input" id="ins-temp" value="2.0"/>
+            </div>
+            <div style="flex:1;min-width:100px;">
+              <label class="cs-label">Storage Hours</label>
+              <input class="cs-input" id="ins-hour" value="72"/>
+            </div>
+            <div style="flex:1;min-width:100px;">
+              <label class="cs-label">Humidity %</label>
+              <input class="cs-input" id="ins-hum" value="92"/>
+            </div>
+            <button class="btn btn-primary" onclick="runInsights()">Run AI</button>
+          </div>
+          <div id="insights-result" style="margin-top:16px;display:none;"></div>
+        </div>
+      </div>
+
+      <!-- ==================== TRACK A ==================== -->
+      <div class="page" id="pg-track-a">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Track A — Freshness &amp; Spoilage</div>
+            <div class="page-sub">Cold-storage AI monitoring • SYNTHETIC basis</div>
+          </div>
+          <span class="badge badge-orange">SYNTHETIC MODEL</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="card" style="margin-bottom:16px;">
+              <div class="card-title" style="margin-bottom:16px;">Run Prediction</div>
+              <div class="grid-2" style="gap:12px;margin-bottom:12px;">
+                <div>
+                  <label class="cs-label">Product</label>
+                  <select class="cs-select" id="ta-product" style="width:100%;">
+                    <option value="Banana">Banana</option>
+                    <option value="Apple">Apple</option>
+                    <option value="Mango">Mango</option>
+                    <option value="Tomato">Tomato</option>
+                    <option value="Orange">Orange</option>
+                    <option value="Grapes">Grapes</option>
+                    <option value="Lemon">Lemon</option>
+                    <option value="Papaya">Papaya</option>
+                    <option value="Plum">Plum</option>
+                    <option value="Litchi">Litchi</option>
+                    <option value="Jackfruit">Jackfruit</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="cs-label">Batch ID</label>
+                  <input class="cs-input" id="ta-batch" value="B001"/>
+                </div>
+                <div>
+                  <label class="cs-label">Temp (°C)</label>
+                  <input class="cs-input" id="ta-temp" value="13.5"/>
+                </div>
+                <div>
+                  <label class="cs-label">Storage Hours</label>
+                  <input class="cs-input" id="ta-hour" value="72"/>
+                </div>
+                <div>
+                  <label class="cs-label">Humidity %</label>
+                  <input class="cs-input" id="ta-hum" value="88"/>
+                </div>
+              </div>
+              <button class="btn btn-primary" style="width:100%;" id="ta-run-btn" onclick="runTrackA()">▶ Predict Freshness</button>
+              <div id="ta-error" style="margin-top:8px;font-size:12px;color:#ff1744;display:none;"></div>
+            </div>
+            <div class="card" id="ta-model-inputs">
+              <div class="card-title" style="margin-bottom:12px;">Model Inputs (sent to API)</div>
+              <div class="sensor-val"><span class="sv-label">Product</span><span class="sv-value" id="tami-product">—</span></div>
+              <div class="sensor-val"><span class="sv-label">Storage Time</span><span class="sv-value" id="tami-time">—</span></div>
+              <div class="sensor-val"><span class="sv-label">Temperature</span><span class="sv-value" id="tami-temp">—</span></div>
+              <div class="sensor-val"><span class="sv-label">Humidity</span><span class="sv-value" id="tami-hum">—</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:16px;text-align:center;">
+              <div class="card-title" style="margin-bottom:16px;">AI Predictions</div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;">Freshness Index</div>
+              <div id="ta-freshness" style="font-size:52px;font-weight:700;color:#00c853;line-height:1;">--%</div>
+              <span class="badge badge-gray" id="ta-freshness-badge" style="margin:8px 0 16px;display:inline-flex;">--</span>
+              <div class="grid-2" style="gap:12px;margin-bottom:16px;">
+                <div class="card" style="background:var(--bg-card2);text-align:center;">
+                  <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;">Remaining Life</div>
+                  <div id="ta-remaining" style="font-size:22px;font-weight:700;color:#00bcd4;">-- days</div>
+                </div>
+                <div class="card" style="background:var(--bg-card2);text-align:center;">
+                  <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;">Spoilage Risk</div>
+                  <div id="ta-risk" style="font-size:22px;font-weight:700;color:#00c853;">--%</div>
+                </div>
+              </div>
+              <div id="ta-status" class="badge badge-gray" style="font-size:14px;padding:8px 24px;">--</div>
+              <div id="ta-action" style="margin-top:12px;font-size:12px;color:var(--text-secondary);"></div>
+              <div id="ta-expiry-date" style="margin-top:6px;font-size:12px;color:var(--accent);"></div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px;">Model Info</div>
+              <div class="sensor-val"><span class="sv-label">Algorithm</span><span class="sv-value">HistGradientBoosting</span></div>
+              <div class="sensor-val"><span class="sv-label">Training Data</span><span class="sv-value" style="font-size:11px;color:#ff6d00;">SYNTHETIC (15% sample)</span></div>
+              <div class="sensor-val"><span class="sv-label">R² Score</span><span class="sv-value">0.9919</span></div>
+              <div class="sensor-val"><span class="sv-label">MAE</span><span class="sv-value">1.67 days</span></div>
+              <div style="margin-top:10px;font-size:11px;color:var(--text-muted);background:rgba(255,109,0,0.05);border:1px solid rgba(255,109,0,0.1);border-radius:6px;padding:8px;">
+                ⚠️ Prototype model on synthetic data. Not experimentally validated.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TRACK B ==================== -->
+      <div class="page" id="pg-track-b">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Track B — Banana Ripeness</div>
+            <div class="page-sub">Real sensor model • University of Bath • GroupKFold ~98.03%</div>
+          </div>
+          <span class="badge badge-green">REAL DATA VALIDATED</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:20px;">
+          <!-- Result display -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom:16px;">Ripeness Prediction Result</div>
+            <div style="display:flex;gap:20px;align-items:flex-start;">
+              <div style="text-align:center;min-width:120px;">
+                <div style="font-size:64px;margin-bottom:6px;">🍌</div>
+                <div style="font-size:28px;font-weight:700;color:#ffd600;" id="tb-stage-label">--</div>
+                <div style="font-size:16px;font-weight:600;margin-bottom:8px;" id="tb-stage-name">Run prediction</div>
+                <span class="badge badge-gray" id="tb-confidence-badge">--</span>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">Stage Probabilities</div>
+                <div id="tb-prob-bars">
+                  <div style="color:var(--text-muted);font-size:12px;">No prediction yet. Fill in sensor readings and click Predict.</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:16px;background:rgba(0,200,83,0.05);border:1px solid rgba(0,200,83,0.15);border-radius:8px;padding:12px;">
+              <div style="font-size:13px;font-weight:600;color:#00c853;margin-bottom:4px;">✅ Real-Data Validated Model</div>
+              <div style="font-size:12px;color:var(--text-secondary);">Trained on 26,885 real sensor observations from the University of Bath banana ripeness dataset. RandomForest, GroupKFold accuracy ~98.03%.</div>
+            </div>
+            <div style="margin-top:10px;background:rgba(255,214,0,0.05);border:1px solid rgba(255,214,0,0.15);border-radius:8px;padding:12px;">
+              <div style="font-size:12px;color:#ffd600;font-weight:600;margin-bottom:4px;">⚠️ Scope Note</div>
+              <div style="font-size:12px;color:var(--text-secondary);">This model predicts RIPENESS STAGE (1–5) only. It does NOT output freshness %, remaining shelf life, or spoilage probability.</div>
+            </div>
+          </div>
+
+          <!-- Sensor input form -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">Sensor Readings Input (26 features)</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">Enter real sensor values or use "Fill Sample" to test with mid-range values.</div>
+
+            <div style="display:flex;gap:8px;margin-bottom:14px;">
+              <button class="btn btn-outline btn-sm" onclick="fillTbSample()">🎲 Fill Sample</button>
+              <button class="btn btn-outline btn-sm" onclick="clearTbForm()">✕ Clear</button>
+            </div>
+
+            <div style="max-height:340px;overflow-y:auto;padding-right:4px;">
+              <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Environmental</div>
+              <div class="grid-2" style="gap:8px;margin-bottom:10px;">
+                <div><label class="cs-label" style="font-size:10px;">Temp-int (°C)</label><input class="cs-input" id="tb-Temp-int" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 14.2"/></div>
+                <div><label class="cs-label" style="font-size:10px;">Press-int (hPa)</label><input class="cs-input" id="tb-Press-int" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 1005"/></div>
+                <div><label class="cs-label" style="font-size:10px;">Humid-int (%)</label><input class="cs-input" id="tb-Humid-int" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 65"/></div>
+                <div><label class="cs-label" style="font-size:10px;">Temp-ext (°C)</label><input class="cs-input" id="tb-Temp-ext" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 22.5"/></div>
+                <div><label class="cs-label" style="font-size:10px;">Press-ext (hPa)</label><input class="cs-input" id="tb-Press-ext" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 1013"/></div>
+                <div><label class="cs-label" style="font-size:10px;">Humid-ext (%)</label><input class="cs-input" id="tb-Humid-ext" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 55"/></div>
+              </div>
+              <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Gas Sensors</div>
+              <div class="grid-2" style="gap:8px;margin-bottom:10px;">
+                <div><label class="cs-label" style="font-size:10px;">TGS20</label><input class="cs-input" id="tb-TGS20" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 15000"/></div>
+                <div><label class="cs-label" style="font-size:10px;">TGS02</label><input class="cs-input" id="tb-TGS02" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 12000"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SGP</label><input class="cs-input" id="tb-SGP" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 20000"/></div>
+              </div>
+              <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Spectral Channels (AS7265x)</div>
+              <div class="grid-2" style="gap:8px;">
+                <div><label class="cs-label" style="font-size:10px;">SpA410</label><input class="cs-input" id="tb-SpA410" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.45"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpB435</label><input class="cs-input" id="tb-SpB435" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.48"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpC460</label><input class="cs-input" id="tb-SpC460" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.52"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpD485</label><input class="cs-input" id="tb-SpD485" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.55"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpE510</label><input class="cs-input" id="tb-SpE510" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.60"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpF535</label><input class="cs-input" id="tb-SpF535" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.65"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpG560</label><input class="cs-input" id="tb-SpG560" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.70"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpH585</label><input class="cs-input" id="tb-SpH585" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.72"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpI645</label><input class="cs-input" id="tb-SpI645" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.75"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpS680</label><input class="cs-input" id="tb-SpS680" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.70"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpJ705</label><input class="cs-input" id="tb-SpJ705" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.78"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpT730</label><input class="cs-input" id="tb-SpT730" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.80"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpU760</label><input class="cs-input" id="tb-SpU760" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.82"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpV810</label><input class="cs-input" id="tb-SpV810" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.83"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpW860</label><input class="cs-input" id="tb-SpW860" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.84"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpK900</label><input class="cs-input" id="tb-SpK900" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.85"/></div>
+                <div><label class="cs-label" style="font-size:10px;">SpL940</label><input class="cs-input" id="tb-SpL940" style="padding:7px 10px;font-size:12px;" placeholder="e.g. 0.86"/></div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;margin-top:14px;" id="tb-run-btn" onclick="runTrackB()">🍌 Predict Ripeness Stage</button>
+            <div id="tb-error" style="margin-top:8px;font-size:12px;color:#ff1744;display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ALERTS ==================== -->
+      <div class="page" id="pg-alerts">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Alert Center</div>
+            <div class="page-sub" id="alerts-sub">3 active alerts require attention</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="markAllAlerts()">✓ Mark All Read</button>
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+          <button class="btn btn-danger btn-sm" onclick="filterAlerts('high')">🔴 High (2)</button>
+          <button class="btn btn-outline btn-sm" style="border-color:#ff6d00;color:#ff6d00;" onclick="filterAlerts('medium')">🟠 Medium (1)</button>
+          <button class="btn btn-outline btn-sm" style="border-color:#ffd600;color:#ffd600;" onclick="filterAlerts('low')">🟡 Low (3)</button>
+          <button class="btn btn-outline btn-sm" style="border-color:#00bcd4;color:#00bcd4;" onclick="filterAlerts('info')">ℹ️ Info (4)</button>
+          <button class="btn btn-outline btn-sm" onclick="filterAlerts('all')">All</button>
+        </div>
+        <div class="card" id="alerts-list">
+          <div class="alert-item high" data-level="high">
+            <div class="alert-dot"></div>
+            <div class="alert-content">
+              <div class="alert-title">High spoilage risk detected (Risk: 0.82)</div>
+              <div class="alert-desc">Batch B024 — Spoilage probability exceeds threshold. Immediate inspection required.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+              <div class="alert-time">2 mins ago</div>
+              <button class="btn btn-danger btn-sm" onclick="viewAlertBatch('B024','Banana')">View Batch</button>
+            </div>
+          </div>
+          <div class="alert-item high" data-level="high">
+            <div class="alert-dot"></div>
+            <div class="alert-content">
+              <div class="alert-title">Spoiled batch confirmed — Batch B017</div>
+              <div class="alert-desc">Freshness index dropped to 0%. Dispose or quarantine immediately.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+              <div class="alert-time">5 mins ago</div>
+              <button class="btn btn-danger btn-sm" onclick="viewAlertBatch('B017','Mango')">View Batch</button>
+            </div>
+          </div>
+          <div class="alert-item medium" data-level="medium">
+            <div class="alert-dot"></div>
+            <div class="alert-content">
+              <div class="alert-title">Temperature exceeded recommended range</div>
+              <div class="alert-desc">Cold Room 03 — Temperature reached 15.4°C (threshold: 14°C). BME280 sensor reconnected.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+              <div class="alert-time">18 mins ago</div>
+              <button class="btn btn-outline btn-sm" onclick="nav('coldrooms')">View Room</button>
+            </div>
+          </div>
+          <div class="alert-item low" data-level="low">
+            <div class="alert-dot"></div>
+            <div class="alert-content">
+              <div class="alert-title">Expiry approaching — 2.1 days remaining</div>
+              <div class="alert-desc">Batch B018 (Tomato) — Plan dispatch or sale within 2 days to avoid waste.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+              <div class="alert-time">1 hour ago</div>
+              <button class="btn btn-outline btn-sm" onclick="viewAlertBatch('B018','Tomato')">View Batch</button>
+            </div>
+          </div>
+          <div class="alert-item info" data-level="info">
+            <div class="alert-dot"></div>
+            <div class="alert-content">
+              <div class="alert-title">Sensor BME280 reconnected</div>
+              <div class="alert-desc">Cold Room 02 — Sensor went offline briefly and has reconnected. Data gap: 3 minutes.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+              <div class="alert-time">3 hours ago</div>
+              <button class="btn btn-outline btn-sm" onclick="dismissAlert(this)">Dismiss</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ANALYTICS ==================== -->
+      <div class="page" id="pg-analytics">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Analytics</div>
+            <div class="page-sub">Trends and performance metrics</div>
+          </div>
+          <select class="cs-select" id="analytics-range" onchange="initAnalyticsCharts()">
+            <option>Last 7 days</option><option>Last 30 days</option>
+          </select>
+        </div>
+        <div class="kpi-grid" style="margin-bottom:20px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Avg Temperature</div>
+            <div class="kpi-value" style="color:#00bcd4;">11.8°C</div>
+            <div class="kpi-change up">↓ 0.3°C from last week</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Batches</div>
+            <div class="kpi-value" style="color:#ffd600;">248</div>
+            <div class="kpi-change">Across all products</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Avg Freshness</div>
+            <div class="kpi-value" style="color:#00c853;">79.4%</div>
+            <div class="kpi-change up">↑ 2.1% from last week</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Expected Loss</div>
+            <div class="kpi-value" style="color:#ff6d00;">₹1.2L</div>
+            <div class="kpi-change down">↑ 8% from last week</div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">Average Temperature (°C)</div>
+            <div class="chart-container"><canvas id="chart-analytics-temp"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">Product Distribution</div>
+            <div style="display:flex;align-items:center;gap:20px;">
+              <div style="position:relative;width:120px;height:120px;flex-shrink:0;">
+                <canvas id="chart-analytics-dist"></canvas>
+              </div>
+              <div style="flex:1;font-size:12px;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>🍌 Banana</span><span style="color:var(--accent);">28%</span></div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>🍎 Apple</span><span style="color:var(--accent);">16%</span></div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>🥭 Mango</span><span style="color:var(--accent);">15%</span></div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>🍊 Orange</span><span style="color:var(--accent);">27%</span></div>
+                <div style="display:flex;justify-content:space-between;"><span>🍅 Others</span><span style="color:var(--accent);">14%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">Freshness Distribution</div>
+            <div class="chart-container"><canvas id="chart-freshness-dist"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">Expected Loss Trend (₹)</div>
+            <div class="chart-container"><canvas id="chart-loss-trend"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== REPORTS ==================== -->
+      <div class="page" id="pg-reports">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Generate Reports</div>
+            <div class="page-sub">Export and schedule automated reports</div>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="report-card">
+            <h4>📊 Daily Report</h4>
+            <p>Complete daily summary of storage conditions, inventory, and predictions</p>
+            <button class="btn btn-primary btn-sm" style="width:100%;" onclick="genReport('Daily')">Generate</button>
+          </div>
+          <div class="report-card">
+            <h4>📦 Inventory Report</h4>
+            <p>Full inventory audit with expiry dates and freshness status</p>
+            <button class="btn btn-primary btn-sm" style="width:100%;" onclick="genReport('Inventory')">Generate</button>
+          </div>
+          <div class="report-card">
+            <h4>🤖 AI Analytics Report</h4>
+            <p>Freshness, spoilage and prediction model performance summary</p>
+            <button class="btn btn-primary btn-sm" style="width:100%;" onclick="genReport('AI Analytics')">Generate</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="report-card">
+            <h4>💰 Financial Report</h4>
+            <p>Financial impact analysis, waste costs and recovery estimates</p>
+            <button class="btn btn-outline btn-sm" style="width:100%;" onclick="genReport('Financial')">Generate</button>
+          </div>
+          <div class="report-card">
+            <h4>🌡️ Cold Room Report</h4>
+            <p>Sensor logs, temperature/humidity trends and alert history</p>
+            <button class="btn btn-outline btn-sm" style="width:100%;" onclick="genReport('Cold Room')">Generate</button>
+          </div>
+          <div class="report-card">
+            <h4>📋 Custom Report</h4>
+            <p>Select date range, products, and metrics for a tailored report</p>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input class="cs-input" type="date" id="report-from" style="flex:1;font-size:11px;"/>
+              <input class="cs-input" type="date" id="report-to" style="flex:1;font-size:11px;"/>
+            </div>
+            <button class="btn btn-outline btn-sm" style="width:100%;" onclick="genReport('Custom')">Generate</button>
+          </div>
+        </div>
+        <div id="report-output" style="margin-top:20px;display:none;">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">📄 Report Generated</div>
+            <div id="report-content"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SETTINGS ==================== -->
+      <div class="page" id="pg-settings">
+        <div class="page-header">
+          <div class="page-title">Settings</div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:16px;">API Configuration</div>
+            <div style="margin-bottom:12px;">
+              <label class="cs-label">API Base URL</label>
+              <input class="cs-input" id="api-url" value="http://127.0.0.1:8002"/>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label class="cs-label">Connection Timeout (ms)</label>
+              <input class="cs-input" value="5000" type="number"/>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="saveSettings()">Save &amp; Test Connection</button>
+            <div id="settings-status" style="margin-top:10px;font-size:13px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:16px;">Alert Thresholds</div>
+            <div style="margin-bottom:12px;">
+              <label class="cs-label">Spoilage Risk Alert Threshold</label>
+              <input class="cs-input" id="thresh-spoilage" value="0.8" type="number" step="0.05" min="0" max="1"/>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label class="cs-label">Min Remaining Days Alert</label>
+              <input class="cs-input" id="thresh-days" value="2" type="number" min="0"/>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label class="cs-label">Temperature Warning Threshold (°C)</label>
+              <input class="cs-input" id="thresh-temp" value="14" type="number"/>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="saveThresholds()">Save Thresholds</button>
+            <div id="thresh-status" style="margin-top:8px;font-size:13px;"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px;">
+          <div class="card-title" style="margin-bottom:12px;">API Status</div>
+          <div style="font-size:13px;color:var(--text-secondary);">Start the backend with:<br/>
+            <code style="background:var(--bg-card2);padding:6px 10px;border-radius:6px;display:inline-block;margin-top:8px;color:var(--accent);font-size:12px;">
+              uvicorn integration.api:app --reload --port 8000
+            </code>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end page-content -->
+  </div><!-- end main-area -->
+</div><!-- end app-shell -->
+
+<script>
+// ============================================================
+//  CONFIG & HELPERS
+// ============================================================
+const API = () => (document.getElementById('api-url')?.value || 'http://127.0.0.1:8000').replace(/\/$/, '');
+
+function rand(base, spread) {
+  return +(base + (Math.random() - 0.5) * spread * 2).toFixed(2);
+}
+function randArr(n, base, spread) {
+  return Array.from({length: n}, () => rand(base, spread));
+}
+const HOURS12  = ['12am','2am','4am','6am','8am','10am','12pm','2pm','4pm','6pm','8pm','10pm'];
+const DAYS7    = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+// ============================================================
+//  NAVIGATION  — FIX: nav IDs match sidebar element IDs
+// ============================================================
+const PAGE_MAP = {
+  dashboard:  'pg-dashboard',
+  register:   'pg-register',
+  inventory:  'pg-inventory',
+  batches:    'pg-batches',
+  coldrooms:  'pg-coldrooms',
+  'ai-insights': 'pg-ai-insights',
+  'track-a':  'pg-track-a',
+  'track-b':  'pg-track-b',
+  alerts:     'pg-alerts',
+  analytics:  'pg-analytics',
+  reports:    'pg-reports',
+  settings:   'pg-settings',
+};
+// Nav item IDs in sidebar (register has no sidebar entry)
+const NAV_ID_MAP = {
+  dashboard:    'nav-dashboard',
+  inventory:    'nav-inventory',
+  coldrooms:    'nav-coldrooms',
+  'ai-insights':'nav-ai-insights',
+  'track-a':    'nav-track-a',
+  'track-b':    'nav-track-b',
+  alerts:       'nav-alerts',
+  analytics:    'nav-analytics',
+  reports:      'nav-reports',
+  settings:     'nav-settings',
+};
+
+function nav(page) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Remove all active nav highlights
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  // Show target page
+  const pgEl = document.getElementById(PAGE_MAP[page]);
+  if (pgEl) pgEl.classList.add('active');
+
+  // Highlight nav item (register has none — that's fine)
+  const navId = NAV_ID_MAP[page];
+  if (navId) {
+    const navEl = document.getElementById(navId);
+    if (navEl) navEl.classList.add('active');
+  }
+
+  // Page-specific init
+  if (page === 'dashboard')  { initDashCharts(); startDashboardSim(); }
+  if (page === 'coldrooms')  { initColdRoomPage(); }
+  if (page === 'batches')    { initBatchEnvChart(); }
+  if (page === 'analytics')  { initAnalyticsCharts(); }
+  if (page === 'inventory')  { loadInventory(); }
+}
+
+// ============================================================
+//  LOGIN
+// ============================================================
+function doLogin() {
+  const email = document.getElementById('login-email').value;
+  const pass  = document.getElementById('login-pass').value;
+  if (!email || !pass) { alert('Please enter credentials'); return; }
+  document.getElementById('page-login').style.display = 'none';
+  document.getElementById('app-shell').classList.remove('hidden');
+  nav('dashboard');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('page-login').style.display !== 'none')
+    doLogin();
+});
+
+function toggleThemeHint() {
+  // demo only
+  const btn = document.querySelector('.topbar-btn:nth-child(3)');
+  if (btn) btn.style.color = btn.style.color === 'var(--accent)' ? '' : 'var(--accent)';
+}
+
+// ============================================================
+//  CHARTS
+// ============================================================
+const chartInstances = {};
+function makeChart(id, type, data, extraOpts = {}) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  if (chartInstances[id]) { chartInstances[id].destroy(); delete chartInstances[id]; }
+  const ctx = canvas.getContext('2d');
+  const baseOpts = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { labels: { color: '#8892a4', font: { size: 11 } } } },
+    scales: (type !== 'doughnut' && type !== 'pie') ? {
+      x: { grid: { color: 'rgba(30,45,66,0.5)' }, ticks: { color: '#8892a4', font: { size: 10 } } },
+      y: { grid: { color: 'rgba(30,45,66,0.5)' }, ticks: { color: '#8892a4', font: { size: 10 } } },
+    } : {},
+  };
+  chartInstances[id] = new Chart(ctx, {
+    type,
+    data,
+    options: deepMerge(baseOpts, extraOpts),
+  });
+  return chartInstances[id];
+}
+
+function deepMerge(a, b) {
+  const out = Object.assign({}, a);
+  for (const k in b) {
+    if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k])) {
+      out[k] = deepMerge(a[k] || {}, b[k]);
+    } else {
+      out[k] = b[k];
+    }
+  }
+  return out;
+}
+
+// ---- Dashboard charts ----
+function initDashCharts() {
+  makeChart('chart-dash-temp', 'line', {
+    labels: HOURS12,
+    datasets: [
+      { label: 'Temperature (°C)', data: randArr(12, 11.8, 1.5), borderColor: '#00bcd4', backgroundColor: 'rgba(0,188,212,0.08)', tension: .4, fill: true, pointRadius: 3, yAxisID: 'y' },
+      { label: 'Humidity (%)',     data: randArr(12, 88, 4),     borderColor: '#ff6d00', backgroundColor: 'rgba(255,109,0,0.06)',  tension: .4, fill: true, pointRadius: 3, yAxisID: 'y1' },
+    ],
+  }, {
+    scales: {
+      x:  { grid: { color: 'rgba(30,45,66,0.5)' }, ticks: { color: '#8892a4', font: { size: 10 } } },
+      y:  { grid: { color: 'rgba(30,45,66,0.5)' }, ticks: { color: '#8892a4', font: { size: 10 } } },
+      y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#ff6d00', font: { size: 10 } } },
+    },
+  });
+  makeChart('chart-product-dist', 'doughnut', {
+    labels: ['Banana', 'Apple', 'Mango', 'Orange', 'Others'],
+    datasets: [{ data: [28, 16, 15, 27, 14], backgroundColor: ['#ffd600','#ff1744','#ff6d00','#00bcd4','#4a5568'], borderWidth: 0 }],
+  }, { plugins: { legend: { display: false } }, cutout: '70%' });
+}
+
+// ---- Dashboard KPI/cold-room ticker (runs while on dashboard) ----
+let dashSimTimer = null;
+function startDashboardSim() {
+  if (dashSimTimer) clearInterval(dashSimTimer);
+  dashSimTimer = setInterval(() => {
+    const ids = [
+      ['db-cr1-temp', () => rand(11.8, 0.5) + '°C'],
+      ['db-cr1-hum',  () => rand(88.3, 1) + '%'],
+      ['db-cr2-temp', () => rand(2.1, 0.3) + '°C'],
+      ['db-cr2-hum',  () => rand(91.2, 1) + '%'],
+      ['db-cr3-temp', () => rand(15.4, 0.6) + '°C'],
+      ['db-cr3-hum',  () => rand(78.5, 1.5) + '%'],
+    ];
+    ids.forEach(([id, fn]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = fn();
+    });
+  }, 5000);
+}
+
+// ============================================================
+//  COLD ROOM MONITORING — Live simulation
+// ============================================================
+// Per-room base values
+const ROOM_BASES = {
+  '1': { temp: 11.8, hum: 88.5, voc: 14800 },
+  '2': { temp: 2.1,  hum: 91.0, voc: 9200  },
+  '3': { temp: 15.4, hum: 78.5, voc: 21000 },
+};
+let crRoom = '1';
+let crTempHistory = randArr(20, 11.8, 0.8);
+let crHumHistory  = randArr(20, 88.5, 2);
+let crSimTimer    = null;
+const CR_LABELS   = Array.from({length: 20}, (_, i) => `-${20 - i}s`);
+
+function switchColdRoom(r) {
+  crRoom = r;
+  const b = ROOM_BASES[r];
+  crTempHistory = randArr(20, b.temp, 0.8);
+  crHumHistory  = randArr(20, b.hum,  2);
+  updateCrCharts();
+  tickColdRoom();
+}
+
+function initColdRoomPage() {
+  crRoom = document.getElementById('cr-room-select').value || '1';
+  const b = ROOM_BASES[crRoom];
+  crTempHistory = randArr(20, b.temp, 0.8);
+  crHumHistory  = randArr(20, b.hum,  2);
+
+  makeChart('chart-cr-temp', 'line', {
+    labels: [...CR_LABELS],
+    datasets: [{ label: 'Temp (°C)', data: [...crTempHistory], borderColor: '#00bcd4', backgroundColor: 'rgba(0,188,212,0.1)', tension: .4, fill: true, pointRadius: 0 }],
+  });
+  makeChart('chart-cr-hum', 'line', {
+    labels: [...CR_LABELS],
+    datasets: [{ label: 'Humidity (%)', data: [...crHumHistory], borderColor: '#00e5ff', backgroundColor: 'rgba(0,229,255,0.08)', tension: .4, fill: true, pointRadius: 0 }],
+  });
+
+  tickColdRoom();
+  if (crSimTimer) clearInterval(crSimTimer);
+  crSimTimer = setInterval(() => {
+    // Only tick if coldrooms page is active
+    if (document.getElementById('pg-coldrooms').classList.contains('active')) {
+      tickColdRoom();
+    }
+  }, 3000);
+}
+
+function tickColdRoom() {
+  const b = ROOM_BASES[crRoom];
+  const temp = rand(b.temp, 0.5);
+  const hum  = rand(b.hum,  1.5);
+  const voc  = Math.round(rand(b.voc,  b.voc * 0.05));
+
+  // Update big sensor cards
+  const tempEl = document.getElementById('cr-live-temp');
+  if (tempEl) {
+    tempEl.textContent = temp.toFixed(1) + '°C';
+    tempEl.style.color = temp > 14 ? '#ff6d00' : '#00bcd4';
+    const st = document.getElementById('cr-live-temp-status');
+    if (st) st.innerHTML = temp > 14
+      ? '<span class="badge badge-orange">High</span>'
+      : '<span class="badge badge-green">Normal</span>';
+  }
+  const humEl = document.getElementById('cr-live-hum');
+  if (humEl) {
+    humEl.textContent = hum.toFixed(1) + '%';
+    humEl.style.color = hum < 60 ? '#ffd600' : '#00bcd4';
+    const st = document.getElementById('cr-live-hum-status');
+    if (st) st.innerHTML = hum < 60
+      ? '<span class="badge badge-yellow">Low</span>'
+      : '<span class="badge badge-green">Normal</span>';
+  }
+  const vocEl = document.getElementById('cr-live-voc');
+  if (vocEl) {
+    vocEl.textContent = voc.toLocaleString();
+    vocEl.style.color = voc > 18000 ? '#ff1744' : voc > 13000 ? '#ff6d00' : '#00c853';
+    const st = document.getElementById('cr-live-voc-status');
+    if (st) st.innerHTML = voc > 18000
+      ? '<span class="badge badge-red">High</span>'
+      : voc > 13000
+        ? '<span class="badge badge-yellow">Elevated</span>'
+        : '<span class="badge badge-green">Normal</span>';
+  }
+  // Door random open/close
+  const doorEl = document.getElementById('cr-live-door');
+  if (doorEl) doorEl.textContent = Math.random() > 0.92 ? 'Open' : 'Closed';
+
+  // Individual sensor cards
+  const bme = document.getElementById('cr-bme-val');
+  if (bme) bme.textContent = temp.toFixed(1) + '°C / ' + hum.toFixed(0) + '%';
+  const doorValEl = document.getElementById('cr-door-val');
+  if (doorValEl) doorValEl.textContent = doorEl ? doorEl.textContent : 'Closed';
+  const vocValEl = document.getElementById('cr-voc-val');
+  if (vocValEl) vocValEl.textContent = voc.toLocaleString();
+
+  // Last-update time
+  const lu = document.getElementById('cr-last-update');
+  if (lu) lu.textContent = 'Updated ' + new Date().toLocaleTimeString();
+
+  // Append to history arrays
+  crTempHistory.push(temp);
+  crTempHistory.shift();
+  crHumHistory.push(hum);
+  crHumHistory.shift();
+  updateCrCharts();
+}
+
+function updateCrCharts() {
+  const tc = chartInstances['chart-cr-temp'];
+  if (tc) { tc.data.datasets[0].data = [...crTempHistory]; tc.update('none'); }
+  const hc = chartInstances['chart-cr-hum'];
+  if (hc) { hc.data.datasets[0].data = [...crHumHistory]; hc.update('none'); }
+}
+
+// ============================================================
+//  INVENTORY
+// ============================================================
+const SAMPLE_BATCHES = [
+  { id:'B001', product:'🍌 Banana',   qty:'500kg',  expiry:'2026-10-20', fresh:93,  status:'SAFE',    productName:'Banana' },
+  { id:'B002', product:'🍎 Apple',    qty:'300kg',  expiry:'2027-01-14', fresh:97,  status:'SAFE',    productName:'Apple' },
+  { id:'B003', product:'🥭 Mango',    qty:'200kg',  expiry:'2026-10-18', fresh:63,  status:'MONITOR', productName:'Mango' },
+  { id:'B004', product:'🍊 Orange',   qty:'400kg',  expiry:'2026-11-20', fresh:82,  status:'SAFE',    productName:'Orange' },
+  { id:'B005', product:'🍅 Tomato',   qty:'150kg',  expiry:'2026-10-12', fresh:28,  status:'AT RISK', productName:'Tomato' },
+  { id:'B006', product:'🍇 Grapes',   qty:'250kg',  expiry:'2026-12-05', fresh:88,  status:'SAFE',    productName:'Grapes' },
+  { id:'B007', product:'🍋 Lemon',    qty:'180kg',  expiry:'2027-01-08', fresh:91,  status:'SAFE',    productName:'Lemon' },
+  { id:'B008', product:'🧡 Papaya',   qty:'120kg',  expiry:'2026-10-21', fresh:72,  status:'MONITOR', productName:'Papaya' },
+  { id:'B009', product:'🥭 Mango',    qty:'350kg',  expiry:'2026-10-19', fresh:45,  status:'AT RISK', productName:'Mango' },
+  { id:'B010', product:'🍌 Banana',   qty:'600kg',  expiry:'2026-10-22', fresh:85,  status:'SAFE',    productName:'Banana' },
+  { id:'B017', product:'🥭 Mango',    qty:'100kg',  expiry:'2026-10-05', fresh:0,   status:'AT RISK', productName:'Mango' },
+  { id:'B018', product:'🍅 Tomato',   qty:'80kg',   expiry:'2026-10-06', fresh:15,  status:'AT RISK', productName:'Tomato' },
+  { id:'B024', product:'🍌 Banana',   qty:'220kg',  expiry:'2026-10-07', fresh:8,   status:'AT RISK', productName:'Banana' },
+];
+
+let invPage_n = 0;
+const INV_PER_PAGE = 10;
+
+function loadInventory() {
+  filterInventory();
+}
+
+function filterInventory() {
+  const search  = (document.getElementById('inv-search')?.value || '').toLowerCase();
+  const product = (document.getElementById('inv-filter-product')?.value || '');
+  const status  = (document.getElementById('inv-filter-status')?.value || '');
+
+  let filtered = SAMPLE_BATCHES.filter(b => {
+    const matchSearch  = !search  || b.id.toLowerCase().includes(search) || b.product.toLowerCase().includes(search);
+    const matchProduct = !product || b.productName === product;
+    const matchStatus  = !status  || b.status === status;
+    return matchSearch && matchProduct && matchStatus;
+  });
+
+  invPage_n = 0;
+  renderInvPage(filtered);
+}
+
+function renderInvPage(rows) {
+  const tbody = document.getElementById('inv-tbody');
+  if (!tbody) return;
+  const start = invPage_n * INV_PER_PAGE;
+  const page  = rows.slice(start, start + INV_PER_PAGE);
+  if (!page.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--text-secondary);padding:30px;">No batches match filter.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = page.map((b, i) => `
+    <tr>
+      <td style="color:var(--text-secondary);">${start + i + 1}</td>
+      <td style="font-weight:600;">${b.id}</td>
+      <td>${b.product}</td>
+      <td>${b.qty}</td>
+      <td>${b.expiry}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="progress-bar ${b.fresh > 70 ? 'progress-green' : b.fresh > 40 ? 'progress-yellow' : 'progress-red'}" style="width:60px;">
+            <div class="progress-fill" style="width:${b.fresh}%"></div>
+          </div>
+          <span style="font-size:12px;">${b.fresh}%</span>
+        </div>
+      </td>
+      <td><span class="badge ${b.status === 'SAFE' ? 'badge-green' : b.status === 'MONITOR' ? 'badge-yellow' : 'badge-red'}">${b.status}</span></td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick="openBatchDetail('${b.id}','${b.productName}','${b.qty}','${b.status}','${b.fresh}','${b.expiry}')">Details</button>
+      </td>
+    </tr>
+  `).join('');
+
+  const countEl = document.getElementById('inv-count');
+  if (countEl) countEl.textContent = `Showing ${start + 1}–${Math.min(start + INV_PER_PAGE, rows.length)} of ${rows.length} batches`;
+}
+
+function invPage(dir) {
+  invPage_n = Math.max(0, invPage_n + dir);
+  filterInventory();
+}
+
+// ============================================================
+//  BATCH DETAILS
+// ============================================================
+let _currentBatch = { id:'B001', product:'Banana', qty:'500kg', status:'SAFE', fresh:93, expiry:'2026-10-20' };
+
+function openBatchDetail(id, product, qty, status, fresh, expiry) {
+  _currentBatch = { id, product, qty, status, fresh: +fresh, expiry };
+  document.getElementById('batch-detail-title').textContent = `${product} — Batch ${id}`;
+  document.getElementById('bd-qty').textContent = qty;
+  document.getElementById('bd-age').textContent = '3 days';
+  const statusBadge = document.getElementById('bd-status-badge');
+  statusBadge.textContent = status;
+  statusBadge.className = 'badge ' + (status === 'SAFE' ? 'badge-green' : status === 'MONITOR' ? 'badge-yellow' : 'badge-red');
+
+  // Pre-fill overview with stored data
+  document.getElementById('bd-freshness-pct').textContent = fresh + '%';
+  document.getElementById('bd-freshness-pct').style.color = +fresh > 70 ? '#00c853' : +fresh > 40 ? '#ffd600' : '#ff1744';
+  document.getElementById('bd-fresh-lbl').textContent = fresh + '%';
+  document.getElementById('bd-fresh-bar').style.width = fresh + '%';
+  document.getElementById('bd-expiry-date').textContent = expiry;
+
+  // Financial placeholders
+  const qtyNum = parseInt(qty);
+  const pricePerKg = 40;
+  const val = qtyNum * pricePerKg;
+  const lossRate = (100 - +fresh) / 100;
+  const loss = Math.round(val * lossRate * 0.5);
+  document.getElementById('bd-inv-value').textContent = '₹' + val.toLocaleString();
+  document.getElementById('bd-exp-loss').textContent  = '₹' + loss.toLocaleString();
+  document.getElementById('bd-recovery').textContent  = '₹' + (val - loss).toLocaleString();
+  document.getElementById('fin-batch-val').textContent    = '₹' + val.toLocaleString();
+  document.getElementById('fin-spoilage-loss').textContent = '₹' + loss.toLocaleString();
+  document.getElementById('fin-recovery').textContent     = '₹' + (val - loss).toLocaleString();
+  document.getElementById('fin-dispatch').textContent     = '< 3 days';
+
+  // Simulated sensor values
+  document.getElementById('bd-temp').textContent  = rand(12, 2) + '°C';
+  document.getElementById('bd-hum').textContent   = rand(88, 4) + '%';
+  document.getElementById('bd-chill').textContent = 'No';
+  document.getElementById('bd-chill-status').textContent = 'Safe';
+
+  nav('batches');
+  switchBatchTab('overview');
+}
+
+// FIX: Tab switching — show/hide correct content divs
+function switchBatchTab(name) {
+  const tabs = ['overview','environment','ai','financial','history'];
+  tabs.forEach(t => {
+    const btn = document.getElementById('btab-' + t);
+    const content = document.getElementById('btab-content-' + t);
+    if (btn)     btn.classList.toggle('active', t === name);
+    if (content) content.style.display = t === name ? 'block' : 'none';
+  });
+  if (name === 'environment') initBatchEnvChart();
+}
+
+function initBatchEnvChart() {
+  const h = Array.from({length: 24}, (_, i) => i + 'h');
+  makeChart('chart-batch-temp', 'line', {
+    labels: h,
+    datasets: [{ label: 'Temperature (°C)', data: randArr(24, 12, 1), borderColor: '#00bcd4', backgroundColor: 'rgba(0,188,212,0.08)', tension: .4, fill: true, pointRadius: 2 }],
+  });
+}
+
+async function runBatchAI() {
+  const { id, product, fresh } = _currentBatch;
+  const temp = rand(12, 2);
+  const hum  = rand(88, 4);
+  const hour = Math.round(rand(72, 24));
+
+  document.getElementById('bd-run-ai-btn').textContent = '⏳ Running...';
+  document.getElementById('bd-run-ai-btn').disabled = true;
+
+  try {
+    const resp = await fetch(`${API()}/batch/monitor`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product, batch_id: id, temp_c: temp, storage_hour: hour, humidity_pct: hum }),
+    });
+    const data = await resp.json();
+    const pred = data.predictions?.find(p => p.source === 'track_a_freshness');
+    if (pred) {
+      displayBatchAIResult(pred, data.recommended_action);
+      addBatchHistory(`AI Analysis — Track A: Freshness ${pred.freshness_index}%, Risk ${((pred.spoilage_risk || 0)*100).toFixed(1)}%`);
+    } else {
+      document.getElementById('btab-ai-content').innerHTML =
+        `<div style="color:#ff1744;font-size:13px;">No Track A prediction returned. ${data.errors?.[0]?.error || ''}</div>`;
+      switchBatchTab('ai');
+    }
+  } catch(e) {
+    document.getElementById('btab-ai-content').innerHTML =
+      `<div style="color:#ff1744;font-size:13px;">API Error: ${e.message}. Make sure uvicorn is running at ${API()}</div>`;
+    switchBatchTab('ai');
+  } finally {
+    document.getElementById('bd-run-ai-btn').textContent = '▶ Run AI Analysis';
+    document.getElementById('bd-run-ai-btn').disabled = false;
+  }
+}
+
+function displayBatchAIResult(pred, action) {
+  const fresh    = (pred.freshness_index || 0);
+  const life     = (pred.remaining_shelf_life_days || 0).toFixed(1);
+  const risk     = ((pred.spoilage_risk || 0) * 100).toFixed(2);
+  const status   = pred.spoiled ? 'SPOILED' : (pred.spoilage_risk || 0) > 0.8 ? 'HIGH RISK' : (pred.spoilage_risk || 0) > 0.3 ? 'MONITOR' : 'SAFE';
+  const color    = fresh > 70 ? '#00c853' : fresh > 40 ? '#ffd600' : '#ff1744';
+
+  // Update overview
+  document.getElementById('bd-freshness-pct').textContent = fresh.toFixed(1) + '%';
+  document.getElementById('bd-freshness-pct').style.color = color;
+  document.getElementById('bd-fresh-lbl').textContent = fresh.toFixed(1) + '%';
+  document.getElementById('bd-fresh-bar').style.width = fresh + '%';
+  document.getElementById('bd-fresh-bar').style.background = color;
+  document.getElementById('bd-risk-lbl').textContent = risk + '%';
+  document.getElementById('bd-risk-bar').style.width = Math.min(+risk, 100) + '%';
+  document.getElementById('bd-risk-bar').style.background = +risk > 80 ? '#ff1744' : +risk > 30 ? '#ffd600' : '#00c853';
+  document.getElementById('bd-shelf-life').textContent = life + ' days';
+  document.getElementById('bd-days-remaining').textContent = life + ' days';
+  if (pred.estimated_spoilage_date)
+    document.getElementById('bd-expiry-date').textContent = pred.estimated_spoilage_date;
+  const actionEl = document.getElementById('bd-action-note');
+  if (actionEl) actionEl.textContent = action || pred.explanation || '';
+  const fb = document.getElementById('bd-freshness-badge');
+  if (fb) { fb.textContent = pred.freshness_status || status; fb.className = 'badge ' + (fresh > 70 ? 'badge-green' : fresh > 40 ? 'badge-yellow' : 'badge-red'); }
+  const sb = document.getElementById('bd-status-badge');
+  if (sb) { sb.textContent = status; sb.className = 'badge ' + (status === 'SAFE' ? 'badge-green' : status === 'MONITOR' ? 'badge-yellow' : 'badge-red'); }
+
+  // Populate AI tab
+  const aiEl = document.getElementById('btab-ai-content');
+  if (aiEl) aiEl.innerHTML = `
+    <div class="grid-2" style="gap:16px;margin-bottom:16px;">
+      <div class="big-metric"><div class="metric-val" style="color:${color};">${fresh.toFixed(1)}%</div><div class="metric-label">Freshness Index</div></div>
+      <div class="big-metric"><div class="metric-val" style="color:#00bcd4;">${life}d</div><div class="metric-label">Remaining Shelf Life</div></div>
+      <div class="big-metric"><div class="metric-val" style="color:${+risk > 80 ? '#ff1744' : +risk > 30 ? '#ffd600' : '#00c853'};">${risk}%</div><div class="metric-label">Spoilage Risk</div></div>
+      <div class="big-metric"><div class="metric-val" style="font-size:20px;color:${status === 'SAFE' ? '#00c853' : status === 'MONITOR' ? '#ffd600' : '#ff1744'};">${status}</div><div class="metric-label">Status</div></div>
+    </div>
+    <div style="background:var(--bg-card2);border-radius:8px;padding:14px;font-size:12px;color:var(--text-secondary);border:1px solid var(--border);">
+      <strong style="color:var(--text-primary);">Recommended Action:</strong> ${action || 'Normal — monitor'}<br/>
+      <span style="font-size:11px;color:var(--text-muted);margin-top:6px;display:block;">⚠️ Prediction from SYNTHETIC prototype model. Not real-world validated.</span>
+    </div>
+  `;
+  switchBatchTab('ai');
+}
+
+function addBatchHistory(note) {
+  const el = document.getElementById('bd-history-list');
+  if (!el) return;
+  const time = new Date().toLocaleTimeString();
+  const entry = document.createElement('div');
+  entry.style.cssText = 'padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;';
+  entry.innerHTML = `<span style="color:var(--text-muted);">${time}</span> — ${note}`;
+  if (el.textContent.includes('No history')) el.innerHTML = '';
+  el.prepend(entry);
+}
+
+// ============================================================
+//  REGISTER BATCH
+// ============================================================
+const PRODUCT_EMOJIS = { Banana:'🍌',Apple:'🍎',Mango:'🥭',Tomato:'🍅',Orange:'🍊',Grapes:'🍇',Lemon:'🍋',Papaya:'🧡',Plum:'🟣',Litchi:'🔴',Jackfruit:'🟡' };
+
+function updateRegPreview() {
+  const p = document.getElementById('reg-product').value;
+  const b = document.getElementById('reg-batch-id').value;
+  document.getElementById('reg-preview-emoji').textContent = p ? (PRODUCT_EMOJIS[p] || '📦') : '📦';
+  document.getElementById('reg-preview-name').textContent  = p || 'Select a product';
+  document.getElementById('reg-preview-batch').textContent = b || 'Batch ID will appear here';
+}
+
+function onPhotoSelected(input) {
+  const nameEl = document.getElementById('reg-photo-name');
+  if (nameEl && input.files[0]) nameEl.textContent = '📎 ' + input.files[0].name;
+}
+
+async function registerBatch() {
+  const product      = document.getElementById('reg-product').value;
+  const batch_id     = document.getElementById('reg-batch-id').value;
+  const harvest_date = document.getElementById('reg-harvest').value;
+  const errEl        = document.getElementById('reg-error');
+
+  if (!product || !batch_id) {
+    errEl.textContent = 'Please select a product and enter a Batch ID.';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+
+  const btn = document.getElementById('reg-submit-btn');
+  btn.textContent = '⏳ Registering...';
+  btn.disabled = true;
+
+  const payload = { product, batch_id, harvest_date: harvest_date || null };
+
+  try {
+    const resp = await fetch(`${API()}/batch/register`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await resp.json();
+
+    const rr  = document.getElementById('reg-result');
+    const sl  = document.getElementById('reg-shelf-life');
+    const ed  = document.getElementById('reg-expiry-date');
+    const bas = document.getElementById('reg-basis');
+    rr.style.display = 'block';
+
+    if (data.predicted_expiry_date) {
+      const today  = new Date();
+      const expiry = new Date(data.predicted_expiry_date);
+      const days   = Math.round((expiry - today) / 86400000);
+      sl.textContent = days > 0 ? days + ' days' : '< 1 day';
+      ed.textContent = data.predicted_expiry_date;
+    } else {
+      sl.textContent = 'N/A';
+      ed.textContent = 'Not available';
+    }
+    bas.textContent = (data.basis || '') + (data.scope_note ? ' — ' + data.scope_note.slice(0, 60) + '…' : '');
+  } catch(e) {
+    errEl.textContent = 'API Error: ' + e.message + '. Make sure uvicorn is running at ' + API();
+    errEl.style.display = 'block';
+  } finally {
+    btn.textContent = 'Register Batch';
+    btn.disabled = false;
+  }
+}
+
+function clearRegister() {
+  document.getElementById('reg-result').style.display = 'none';
+  document.getElementById('reg-product').value = '';
+  document.getElementById('reg-batch-id').value = '';
+  document.getElementById('reg-error').style.display = 'none';
+  document.getElementById('reg-photo-name').textContent = '';
+  updateRegPreview();
+}
+
+// ============================================================
+//  TRACK A
+// ============================================================
+async function runTrackA() {
+  const product = document.getElementById('ta-product').value;
+  const batch   = document.getElementById('ta-batch').value || 'B-LIVE';
+  const temp    = parseFloat(document.getElementById('ta-temp').value);
+  const hour    = parseInt(document.getElementById('ta-hour').value);
+  const hum     = parseFloat(document.getElementById('ta-hum').value);
+  const errEl   = document.getElementById('ta-error');
+  const btn     = document.getElementById('ta-run-btn');
+
+  errEl.style.display = 'none';
+  btn.textContent = '⏳ Running...';
+  btn.disabled = true;
+
+  // Update "Model Inputs" panel immediately
+  document.getElementById('tami-product').textContent = product;
+  document.getElementById('tami-time').textContent    = (hour / 24).toFixed(1) + ' days';
+  document.getElementById('tami-temp').textContent    = temp + '°C';
+  document.getElementById('tami-hum').textContent     = hum + '%';
+
+  try {
+    const resp = await fetch(`${API()}/batch/monitor`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product, batch_id: batch, temp_c: temp, storage_hour: hour, humidity_pct: hum }),
+    });
+    const data = await resp.json();
+    const pred = data.predictions?.find(p => p.source === 'track_a_freshness');
+
+    if (pred) {
+      const fresh  = pred.freshness_index || 0;
+      const life   = (pred.remaining_shelf_life_days || 0).toFixed(1);
+      const risk   = ((pred.spoilage_risk || 0) * 100).toFixed(2);
+      const status = pred.spoiled ? 'SPOILED' : (pred.spoilage_risk || 0) > 0.8 ? 'HIGH RISK' : (pred.spoilage_risk || 0) > 0.3 ? 'MONITOR' : 'SAFE';
+      const color  = fresh > 70 ? '#00c853' : fresh > 40 ? '#ffd600' : '#ff1744';
+
+      document.getElementById('ta-freshness').textContent = fresh.toFixed(1) + '%';
+      document.getElementById('ta-freshness').style.color = color;
+      document.getElementById('ta-freshness-badge').textContent = pred.freshness_status || status;
+      document.getElementById('ta-freshness-badge').className = 'badge ' + (fresh > 70 ? 'badge-green' : fresh > 40 ? 'badge-yellow' : 'badge-red');
+      document.getElementById('ta-remaining').textContent = life + ' days';
+      document.getElementById('ta-risk').textContent = risk + '%';
+      document.getElementById('ta-risk').style.color = +risk > 80 ? '#ff1744' : +risk > 30 ? '#ffd600' : '#00c853';
+      const st = document.getElementById('ta-status');
+      st.textContent = status;
+      st.className = 'badge ' + (status === 'SAFE' ? 'badge-green' : status === 'MONITOR' ? 'badge-yellow' : 'badge-red');
+      document.getElementById('ta-action').textContent = data.recommended_action || '';
+      if (pred.estimated_spoilage_date)
+        document.getElementById('ta-expiry-date').textContent = 'Est. spoilage: ' + pred.estimated_spoilage_date;
+    } else {
+      errEl.textContent = 'No Track A prediction returned. ' + (data.errors?.[0]?.error || JSON.stringify(data).slice(0, 80));
+      errEl.style.display = 'block';
+    }
+  } catch(e) {
+    errEl.textContent = 'API Error: ' + e.message + '. Make sure uvicorn is running at ' + API();
+    errEl.style.display = 'block';
+  } finally {
+    btn.textContent = '▶ Predict Freshness';
+    btn.disabled = false;
+  }
+}
+
+// ============================================================
+//  TRACK B
+// ============================================================
+// Sample mid-range values for demo
+const TB_SAMPLE = {
+  'Temp-int':16.7,'Press-int':979.2,'Humid-int':65.2,
+  'Temp-ext':18.1,'Press-ext':978.1,'Humid-ext':56.1,
+  'TGS20':1414,'TGS02':2303,'SGP':90,
+  'SpA410':9.657,'SpB435':3.002,'SpC460':1.185,'SpD485':0.813,
+  'SpE510':3.374,'SpF535':7.055,'SpG560':2.024,'SpH585':1.492,
+  'SpI645':0.714,'SpS680':0.971,'SpJ705':0.529,'SpT730':2.893,
+  'SpU760':0.923,'SpV810':1.976,'SpW860':5.749,'SpK900':2.392,
+  'SpL940':1.266,
+};
+
+function fillTbSample() {
+  Object.entries(TB_SAMPLE).forEach(([k, v]) => {
+    const el = document.getElementById('tb-' + k);
+    if (el) el.value = v;
+  });
+}
+
+function clearTbForm() {
+  Object.keys(TB_SAMPLE).forEach(k => {
+    const el = document.getElementById('tb-' + k);
+    if (el) el.value = '';
+  });
+  document.getElementById('tb-stage-label').textContent = '--';
+  document.getElementById('tb-stage-name').textContent  = 'Run prediction';
+  document.getElementById('tb-confidence-badge').textContent  = '--';
+  document.getElementById('tb-confidence-badge').className     = 'badge badge-gray';
+  document.getElementById('tb-prob-bars').innerHTML = '<div style="color:var(--text-muted);font-size:12px;">No prediction yet.</div>';
+}
+
+async function runTrackB() {
+  const errEl = document.getElementById('tb-error');
+  const btn   = document.getElementById('tb-run-btn');
+  errEl.style.display = 'none';
+
+  // Build sensor dict from form
+  const sensors = {};
+  let missing = [];
+  Object.keys(TB_SAMPLE).forEach(k => {
+    const el = document.getElementById('tb-' + k);
+    const v  = el ? parseFloat(el.value) : NaN;
+    if (isNaN(v)) { missing.push(k); }
+    else sensors[k] = v;
+  });
+
+  if (missing.length) {
+    errEl.textContent = 'Missing / invalid fields: ' + missing.join(', ') + '. Use "Fill Sample" to populate.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  btn.textContent = '⏳ Predicting...';
+  btn.disabled = true;
+
+  try {
+    const resp = await fetch(`${API()}/batch/monitor`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        product: 'Banana', batch_id: 'TB-LIVE',
+        temp_c: sensors['Temp-int'], storage_hour: 72,
+        humidity_pct: sensors['Humid-int'],
+        sensor_reading: sensors,
+      }),
+    });
+    const data = await resp.json();
+    const pred = data.predictions?.find(p => p.source === 'track_b_banana_ripeness');
+
+    if (pred && pred.stage != null) {
+      const stageNames = { 1:'Very green (unripe)',2:'Green, beginning to ripen',3:'Yellow-green (turning)',4:'Yellow (ripe)',5:'Very ripe / overripe' };
+      const stageColors = { 1:'#4caf50',2:'#8bc34a',3:'#cddc39',4:'#ffd600',5:'#ff9800' };
+      const stage = pred.stage;
+      const probs = pred.stage_probabilities || {};
+      const maxProb = Object.values(probs).reduce((a, b) => Math.max(a, b), 0);
+
+      document.getElementById('tb-stage-label').textContent  = 'STAGE ' + stage;
+      document.getElementById('tb-stage-label').style.color  = stageColors[stage] || '#ffd600';
+      document.getElementById('tb-stage-name').textContent   = stageNames[stage] || 'Unknown';
+      const cb = document.getElementById('tb-confidence-badge');
+      cb.textContent  = 'Confidence: ' + (maxProb * 100).toFixed(1) + '%';
+      cb.className    = 'badge ' + (maxProb > 0.9 ? 'badge-green' : maxProb > 0.7 ? 'badge-yellow' : 'badge-orange');
+
+      // Draw probability bars
+      const bars = document.getElementById('tb-prob-bars');
+      bars.innerHTML = Object.entries(probs).sort((a,b)=>+a[0]-+b[0]).map(([s, p]) => `
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <span style="font-size:11px;color:var(--text-secondary);width:50px;">Stage ${s}</span>
+          <div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;">
+            <div style="width:${(p*100).toFixed(1)}%;height:100%;background:${s == stage ? (stageColors[+s]||'#ffd600') : '#2d3f5a'};border-radius:4px;transition:width .3s;"></div>
+          </div>
+          <span style="font-size:11px;color:var(--text-secondary);width:38px;text-align:right;">${(p*100).toFixed(1)}%</span>
+        </div>
+      `).join('');
+    } else {
+      const errMsg = pred?.message || data.errors?.[0]?.error || 'No Track B prediction. Make sure sensor_reading contains all required features.';
+      errEl.textContent = errMsg;
+      errEl.style.display = 'block';
+    }
+  } catch(e) {
+    errEl.textContent = 'API Error: ' + e.message + '. Make sure uvicorn is running at ' + API();
+    errEl.style.display = 'block';
+  } finally {
+    btn.textContent = '🍌 Predict Ripeness Stage';
+    btn.disabled = false;
+  }
+}
+
+// ============================================================
+//  AI INSIGHTS
+// ============================================================
+async function runInsights() {
+  const product = document.getElementById('ins-product').value;
+  const temp    = parseFloat(document.getElementById('ins-temp').value);
+  const hour    = parseInt(document.getElementById('ins-hour').value);
+  const hum     = parseFloat(document.getElementById('ins-hum').value);
+  const el      = document.getElementById('insights-result');
+
+  el.style.display = 'block';
+  el.innerHTML = '<div style="display:flex;align-items:center;gap:10px;"><div class="spinner"></div> Running AI analysis...</div>';
+
+  try {
+    const resp = await fetch(`${API()}/batch/monitor`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product, batch_id: 'LIVE', temp_c: temp, storage_hour: hour, humidity_pct: hum }),
+    });
+    const data = await resp.json();
+    const pred = data.predictions?.find(p => p.source === 'track_a_freshness');
+
+    if (pred) {
+      const fresh  = (pred.freshness_index || 0).toFixed(1);
+      const life   = (pred.remaining_shelf_life_days || 0).toFixed(1);
+      const risk   = ((pred.spoilage_risk || 0) * 100).toFixed(2);
+      const action = data.recommended_action || 'Normal — monitor';
+      const riskColor = +risk > 80 ? '#ff1744' : +risk > 30 ? '#ffd600' : '#00c853';
+      const freshColor = +fresh > 70 ? '#00c853' : +fresh > 40 ? '#ffd600' : '#ff1744';
+      el.innerHTML = `
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:130px;text-align:center;background:var(--bg-card2);border-radius:8px;padding:16px;border:1px solid var(--border);">
+            <div style="font-size:12px;color:var(--text-secondary);">Freshness</div>
+            <div style="font-size:32px;font-weight:700;color:${freshColor};">${fresh}%</div>
+          </div>
+          <div style="flex:1;min-width:130px;text-align:center;background:var(--bg-card2);border-radius:8px;padding:16px;border:1px solid var(--border);">
+            <div style="font-size:12px;color:var(--text-secondary);">Remaining Life</div>
+            <div style="font-size:32px;font-weight:700;color:#00bcd4;">${life}d</div>
+          </div>
+          <div style="flex:1;min-width:130px;text-align:center;background:var(--bg-card2);border-radius:8px;padding:16px;border:1px solid var(--border);">
+            <div style="font-size:12px;color:var(--text-secondary);">Spoilage Risk</div>
+            <div style="font-size:32px;font-weight:700;color:${riskColor};">${risk}%</div>
+          </div>
+          <div style="flex:1;min-width:130px;text-align:center;background:var(--bg-card2);border-radius:8px;padding:16px;border:1px solid var(--border);">
+            <div style="font-size:12px;color:var(--text-secondary);">Action</div>
+            <div style="font-size:13px;font-weight:600;color:#ffd600;margin-top:6px;">${action}</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-muted);background:rgba(255,109,0,0.05);border:1px solid rgba(255,109,0,0.1);border-radius:6px;padding:8px;">
+          ⚠️ ${pred.scope_note || 'Synthetic data prototype. Not real-world validated.'}
+        </div>`;
+    } else {
+      el.innerHTML = `<div style="color:#ff1744;font-size:13px;">API Error or no Track A prediction returned. ${data.errors?.[0]?.error || ''}<br/>Make sure uvicorn is running at ${API()}</div>`;
+    }
+  } catch(e) {
+    el.innerHTML = `<div style="color:#ff1744;font-size:13px;">API Error: ${e.message}. Make sure uvicorn is running at ${API()}</div>`;
+  }
+}
+
+// ============================================================
+//  ALERTS
+// ============================================================
+function filterAlerts(level) {
+  const items = document.querySelectorAll('#alerts-list .alert-item');
+  items.forEach(item => {
+    item.style.display = (level === 'all' || item.dataset.level === level) ? '' : 'none';
+  });
+}
+
+function markAllAlerts() {
+  const items = document.querySelectorAll('#alerts-list .alert-item');
+  items.forEach(item => item.style.opacity = '0.4');
+  const badge = document.getElementById('alerts-badge');
+  if (badge) { badge.textContent = '0'; badge.style.display = 'none'; }
+  const topBadge = document.getElementById('topbar-notif-badge');
+  if (topBadge) { topBadge.textContent = '0'; topBadge.style.display = 'none'; }
+  const sub = document.getElementById('alerts-sub');
+  if (sub) sub.textContent = 'All alerts marked as read';
+}
+
+function dismissAlert(btn) {
+  const item = btn.closest('.alert-item');
+  if (item) item.style.display = 'none';
+}
+
+function viewAlertBatch(batchId, product) {
+  const found = SAMPLE_BATCHES.find(b => b.id === batchId);
+  if (found) {
+    openBatchDetail(found.id, found.productName, found.qty, found.status, found.fresh, found.expiry);
+  } else {
+    // Fallback — open inventory
+    nav('inventory');
+  }
+}
+
+// ============================================================
+//  ANALYTICS CHARTS
+// ============================================================
+function initAnalyticsCharts() {
+  makeChart('chart-analytics-temp', 'line', {
+    labels: DAYS7,
+    datasets: [{ label: 'Avg Temp (°C)', data: randArr(7, 11.8, 2), borderColor: '#00bcd4', backgroundColor: 'rgba(0,188,212,0.1)', tension: .4, fill: true }],
+  });
+  makeChart('chart-analytics-dist', 'doughnut', {
+    labels: ['Banana','Apple','Mango','Orange','Others'],
+    datasets: [{ data: [28,16,15,27,14], backgroundColor: ['#ffd600','#ff1744','#ff6d00','#00bcd4','#4a5568'], borderWidth: 0 }],
+  }, { plugins: { legend: { display: false } }, cutout: '65%' });
+  makeChart('chart-freshness-dist', 'bar', {
+    labels: ['<20%','20-40%','40-60%','60-80%','>80%'],
+    datasets: [{ label: 'Batches', data: [12,24,41,89,82], backgroundColor: ['#ff1744','#ff6d00','#ffd600','#00bcd4','#00c853'], borderRadius: 4 }],
+  }, { plugins: { legend: { display: false } } });
+  makeChart('chart-loss-trend', 'line', {
+    labels: DAYS7,
+    datasets: [{ label: 'Expected Loss (₹)', data: [85000,92000,78000,105000,124500,98000,115000], borderColor: '#ff6d00', backgroundColor: 'rgba(255,109,0,0.1)', tension: .4, fill: true }],
+  }, {
+    scales: {
+      x: { grid: { color: 'rgba(30,45,66,0.5)' }, ticks: { color: '#8892a4', font: { size: 10 } } },
+      y: { grid: { color: 'rgba(30,45,66,0.5)' }, ticks: { color: '#8892a4', font: { size: 10 }, callback: v => '₹' + (v/1000).toFixed(0) + 'k' } },
+    },
+  });
+}
+
+// ============================================================
+//  REPORTS
+// ============================================================
+function genReport(type) {
+  const el      = document.getElementById('report-output');
+  const content = document.getElementById('report-content');
+  el.style.display = 'block';
+  const now = new Date().toLocaleString();
+  const from = document.getElementById('report-from')?.value || '--';
+  const to   = document.getElementById('report-to')?.value   || '--';
+  const rangeNote = type === 'Custom' ? ` | Range: ${from} → ${to}` : '';
+  content.innerHTML = `
+    <div style="font-size:13px;line-height:1.8;">
+      <strong>${type} Report</strong> — Generated: ${now}${rangeNote}<br/>
+      Total Batches: 248 &nbsp;|&nbsp; Safe: 197 &nbsp;|&nbsp; At Risk: 31<br/>
+      Avg Temperature: 11.8°C &nbsp;|&nbsp; Avg Humidity: 88.7%<br/>
+      Expected Loss: ₹1,24,500 &nbsp;|&nbsp; Potential Recovery: ₹87,200<br/>
+      <br/>
+      <em style="color:var(--text-secondary);font-size:12px;">All Track A predictions are synthetic-simulation based. Not validated on real fruit quality.</em>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:10px;">
+      <button class="btn btn-primary btn-sm" onclick="alert('PDF export requires backend integration.')">📥 Download PDF</button>
+      <button class="btn btn-outline btn-sm" onclick="alert('Email feature requires backend integration.')">📧 Email Report</button>
+    </div>`;
+  el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ============================================================
+//  SETTINGS
+// ============================================================
+async function saveSettings() {
+  const url = document.getElementById('api-url').value.trim().replace(/\/$/, '');
+  const el  = document.getElementById('settings-status');
+  el.textContent = '⏳ Testing connection...';
+  el.style.color = 'var(--text-secondary)';
+  try {
+    const r = await fetch(url + '/health', { signal: AbortSignal.timeout(5000) });
+    const d = await r.json();
+    el.textContent = '✅ Connected — ' + (d.status || 'ok') + ' | ' + (d.service || '');
+    el.style.color = '#00c853';
+  } catch(e) {
+    el.textContent = '❌ Cannot reach ' + url + ' — ' + e.message;
+    el.style.color = '#ff1744';
+  }
+}
+
+function saveThresholds() {
+  const el = document.getElementById('thresh-status');
+  el.textContent = '✅ Thresholds saved (session only)';
+  el.style.color = '#00c853';
+  setTimeout(() => { el.textContent = ''; }, 3000);
+}
+
+function exportDash() {
+  alert('Export: In a production build this would download a CSV/PDF of the dashboard data.');
+}
+
+// ============================================================
+//  EXPORT CHECK — page load
+// ============================================================
+window.addEventListener('load', () => {
+  // Set today's date in date fields
+  const today = new Date().toISOString().split('T')[0];
+  const rf = document.getElementById('reg-harvest');
+  if (rf && !rf.value) rf.value = today;
+  const rFrom = document.getElementById('report-from');
+  const rTo   = document.getElementById('report-to');
+  if (rFrom) rFrom.value = new Date(Date.now() - 7*86400000).toISOString().split('T')[0];
+  if (rTo)   rTo.value   = today;
+});
+</script>
+</body>
+</html>

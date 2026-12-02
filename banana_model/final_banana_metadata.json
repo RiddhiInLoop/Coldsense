@@ -1,0 +1,167 @@
+{
+  "project": "ColdSense",
+  "step": 2,
+  "dataset": "University of Bath Banana Ripeness Sensor Dataset",
+  "dataset_url": "https://researchdata.bath.ac.uk/1459/",
+  "dataset_license": "CC BY 4.0 (assumed per Bath Research Data Archive standard terms)",
+  "n_observations": 26885,
+  "n_raw_features": 27,
+  "n_valid_features": 26,
+  "dropped_features": [
+    "SpR610"
+  ],
+  "model_name": "RandomForest",
+  "feature_set": "All_valid",
+  "n_model_features": 26,
+  "model_features": [
+    "Temp-int",
+    "Press-int",
+    "Humid-int",
+    "Temp-ext",
+    "Press-ext",
+    "Humid-ext",
+    "TGS20",
+    "TGS02",
+    "SGP",
+    "SpA410",
+    "SpB435",
+    "SpC460",
+    "SpD485",
+    "SpE510",
+    "SpF535",
+    "SpG560",
+    "SpH585",
+    "SpI645",
+    "SpS680",
+    "SpJ705",
+    "SpT730",
+    "SpU760",
+    "SpV810",
+    "SpW860",
+    "SpK900",
+    "SpL940"
+  ],
+  "target": "ripeness_stage",
+  "target_classes": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "target_description": "Banana ripeness stage 1 (green) to 5 (overripe). NOT freshness percentage, spoilage, or shelf life.",
+  "cv_method": "GroupKFold-5fold over 10 contiguous temporal blocks",
+  "oof_accuracy": 0.9803,
+  "oof_macro_f1": 0.9803,
+  "oof_mae_stage": 0.0198,
+  "per_block_results": [
+    {
+      "block": 0,
+      "n_obs": 2689,
+      "accuracy": 0.8717,
+      "macro_f1": 0.8679,
+      "mae_stage": 0.1283
+    },
+    {
+      "block": 1,
+      "n_obs": 2688,
+      "accuracy": 0.9821,
+      "macro_f1": 0.6628,
+      "mae_stage": 0.0179
+    },
+    {
+      "block": 2,
+      "n_obs": 2689,
+      "accuracy": 0.997,
+      "macro_f1": 0.9937,
+      "mae_stage": 0.003
+    },
+    {
+      "block": 3,
+      "n_obs": 2688,
+      "accuracy": 0.9717,
+      "macro_f1": 0.7968,
+      "mae_stage": 0.0283
+    },
+    {
+      "block": 4,
+      "n_obs": 2689,
+      "accuracy": 0.9914,
+      "macro_f1": 0.4989,
+      "mae_stage": 0.0089
+    },
+    {
+      "block": 5,
+      "n_obs": 2688,
+      "accuracy": 0.9918,
+      "macro_f1": 0.9906,
+      "mae_stage": 0.0082
+    },
+    {
+      "block": 6,
+      "n_obs": 2689,
+      "accuracy": 0.9993,
+      "macro_f1": 0.4998,
+      "mae_stage": 0.0007
+    },
+    {
+      "block": 7,
+      "n_obs": 2688,
+      "accuracy": 0.9993,
+      "macro_f1": 0.6664,
+      "mae_stage": 0.0007
+    },
+    {
+      "block": 8,
+      "n_obs": 2689,
+      "accuracy": 0.9993,
+      "macro_f1": 0.666,
+      "mae_stage": 0.0007
+    },
+    {
+      "block": 9,
+      "n_obs": 2688,
+      "accuracy": 0.9993,
+      "macro_f1": 0.4998,
+      "mae_stage": 0.0007
+    }
+  ],
+  "calibration_verdict": "REASONABLY CALIBRATED",
+  "calibration_ece_per_stage": [
+    {
+      "stage": 1,
+      "ece": 0.0041,
+      "calibration": "OK"
+    },
+    {
+      "stage": 2,
+      "ece": 0.0048,
+      "calibration": "OK"
+    },
+    {
+      "stage": 3,
+      "ece": 0.0081,
+      "calibration": "OK"
+    },
+    {
+      "stage": 4,
+      "ece": 0.0386,
+      "calibration": "OK"
+    },
+    {
+      "stage": 5,
+      "ece": 0.0446,
+      "calibration": "OK"
+    }
+  ],
+  "random_state": 42,
+  "trained_on": "full dataset (26,885 observations)",
+  "created_at": "2026-10-04T14:00:35.089004",
+  "warnings": [
+    "SpR610 dropped: constant feature (zero variance).",
+    "15 spectral channels have 5.877e-39 as minimum (below-detection-limit clipping). These are retained as they carry real signal above the floor.",
+    "Random CV scores are optimistic due to temporal data leakage. GroupKFold scores are the primary evaluation.",
+    "Ripeness stage != spoilage, shelf life, or freshness percentage.",
+    "Results apply to bananas only and cannot generalise to other fruits."
+  ]
+}

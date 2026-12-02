@@ -1,0 +1,1 @@
+# ColdSense Integration Layer

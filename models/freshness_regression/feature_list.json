@@ -1,0 +1,18 @@
+{
+  "features": [
+    "product_enc",
+    "storage_hour",
+    "storage_day",
+    "temp_c",
+    "humidity_pct",
+    "temp_roll6_mean",
+    "temp_roll6_std",
+    "temp_max_sofar",
+    "temp_min_sofar",
+    "cum_deg_hours_above_ref",
+    "chilling_flag",
+    "hours_in_chilling",
+    "door_event"
+  ],
+  "n_features": 13
+}

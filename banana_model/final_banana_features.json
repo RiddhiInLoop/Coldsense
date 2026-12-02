@@ -1,0 +1,68 @@
+{
+  "model_feature_set": "All_valid",
+  "n_features": 26,
+  "features": [
+    "Temp-int",
+    "Press-int",
+    "Humid-int",
+    "Temp-ext",
+    "Press-ext",
+    "Humid-ext",
+    "TGS20",
+    "TGS02",
+    "SGP",
+    "SpA410",
+    "SpB435",
+    "SpC460",
+    "SpD485",
+    "SpE510",
+    "SpF535",
+    "SpG560",
+    "SpH585",
+    "SpI645",
+    "SpS680",
+    "SpJ705",
+    "SpT730",
+    "SpU760",
+    "SpV810",
+    "SpW860",
+    "SpK900",
+    "SpL940"
+  ],
+  "dropped_features": [
+    "SpR610"
+  ],
+  "drop_reason": "zero variance (constant value across all observations)",
+  "env_features": [
+    "Temp-int",
+    "Press-int",
+    "Humid-int",
+    "Temp-ext",
+    "Press-ext",
+    "Humid-ext"
+  ],
+  "voc_features": [
+    "TGS20",
+    "TGS02",
+    "SGP"
+  ],
+  "spectral_features": [
+    "SpA410",
+    "SpB435",
+    "SpC460",
+    "SpD485",
+    "SpE510",
+    "SpF535",
+    "SpG560",
+    "SpH585",
+    "SpI645",
+    "SpS680",
+    "SpJ705",
+    "SpT730",
+    "SpU760",
+    "SpV810",
+    "SpW860",
+    "SpK900",
+    "SpL940"
+  ]
+}

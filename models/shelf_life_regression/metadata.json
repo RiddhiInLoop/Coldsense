@@ -1,0 +1,29 @@
+{
+  "task": "shelf_life_regression",
+  "model_name": "HistGradientBoosting",
+  "n_features": 13,
+  "features": [
+    "product_enc",
+    "storage_hour",
+    "storage_day",
+    "temp_c",
+    "humidity_pct",
+    "temp_roll6_mean",
+    "temp_roll6_std",
+    "temp_max_sofar",
+    "temp_min_sofar",
+    "cum_deg_hours_above_ref",
+    "chilling_flag",
+    "hours_in_chilling",
+    "door_event"
+  ],
+  "training_data": "SIMULATED (15% stratified sample for storage)",
+  "full_data_metrics_in": "step4_synthetic_results.csv",
+  "sample_test_metrics": {
+    "mae": 1.6527,
+    "rmse": 2.5602,
+    "r2": 0.9919
+  },
+  "created_at": "2026-10-04T18:45:49.930673",
+  "scientific_warning": "Trained on 15% sample due to disk space constraints. Full-data metrics (R2~0.99) recorded in step4_synthetic_results.csv. NOT real-world validated. Performance on synthetic data only."
+}

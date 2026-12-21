@@ -1,0 +1,23 @@
+# Virtual environments & caches
+.venv/
+**/.venv/
+.pytest_cache/
+**/.pytest_cache/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Archives
+*.zip
+
+# Duplicate datasets & files
+AI Loss Model/fresh_produce_wastage_dataset.csv
+AI Loss Model/integrated_demand_supply_loss_cleaned.csv
+AI Loss Model/demand_inference.py
+AI Loss Model/FINAL_REPORT.md
+AI Mini Project Demand & Supply Model/data/raw/fresh_produce_wastage_dataset.csv
+AI Mini Project Demand & Supply Model/data/raw/integrated_demand_supply_loss_cleaned.csv
+AI Demand Model/fresh_produce_wastage_dataset.csv
+AI Demand Model/integrated_demand_supply_loss_cleaned.csv
+AI Demand Model/Coldsense/data/raw/banana_image_dataset/banana_dataset (2)/

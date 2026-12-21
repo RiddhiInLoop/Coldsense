@@ -1,0 +1,13 @@
+{
+    "target": "wastage_percent",
+    "features_used": [
+        "storage_temperature_celsius",
+        "humidity_percent",
+        "storage_duration_hours",
+        "co2_concentration_ppm",
+        "light_exposure_lux",
+        "processing_delay_hours"
+    ],
+    "test_mae": 3.2949558139534902,
+    "test_r2": 0.06315404684676973
+}

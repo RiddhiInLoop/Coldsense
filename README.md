@@ -4,6 +4,7 @@ An AI system for cold storage monitoring with two independent tracks:
 
 - **Track A** — Freshness, shelf life, and spoilage prediction for 11 fruits using evidence-constrained synthetic simulation (HistGradientBoosting)
 - **Track B** — Banana ripeness stage classification using real University of Bath sensor data (Random Forest, GroupKFold ~98.03%)
+- **Sub-Module (`demand-loss-model` branch)** — Demand, Supply Gap & Loss Forecasting Engine ([view branch](https://github.com/RiddhiInLoop/Coldsense/tree/demand-loss-model))
 
 ---
 

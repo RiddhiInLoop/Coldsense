@@ -1,0 +1,31 @@
+{
+  "total_test_images": 414,
+  "total_errors": 86,
+  "test_accuracy": 0.7923,
+  "ripe_vs_overripe_errors": 36,
+  "ripe_vs_semi_ripe_errors": 18,
+  "errors_by_true_class": {
+    "semi_ripe": 37,
+    "overripe": 5,
+    "ripe": 34,
+    "unripe": 10
+  },
+  "errors_by_pred_class": {
+    "ripe": 21,
+    "unripe": 11,
+    "overripe": 44,
+    "semi_ripe": 10
+  },
+  "errors_by_source_dataset": {
+    "bananaid_original": 77,
+    "bananaimagebd_original": 9
+  },
+  "errors_by_category": {
+    "ripe_vs_semi_ripe": 18,
+    "semi_ripe_vs_unripe": 18,
+    "semi_ripe_vs_overripe": 11,
+    "ripe_vs_overripe": 36,
+    "unripe_vs_overripe": 2,
+    "unripe_vs_ripe": 1
+  }
+}

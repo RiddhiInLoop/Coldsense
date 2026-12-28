@@ -1,0 +1,8 @@
+{
+  "nearly_ripe": 0,
+  "overripe": 1,
+  "ripe": 2,
+  "unripe": 3,
+  "very_ripe": 4,
+  "very_unripe": 5
+}

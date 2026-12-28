@@ -1,0 +1,6 @@
+{
+  "overripe": 0,
+  "ripe": 1,
+  "semi_ripe": 2,
+  "unripe": 3
+}

@@ -1,0 +1,100 @@
+{
+  "model_version": "v1.1",
+  "architecture": "mobilenet_v3_small",
+  "timestamp": "2026-10-11T12:53:54.291650",
+  "train_count": 1981,
+  "val_count": 383,
+  "test_count": 414,
+  "total_images": 2778,
+  "class_names": [
+    "overripe",
+    "ripe",
+    "semi_ripe",
+    "unripe"
+  ],
+  "class_to_idx": {
+    "overripe": 0,
+    "ripe": 1,
+    "semi_ripe": 2,
+    "unripe": 3
+  },
+  "best_epoch": 10,
+  "best_val_loss": 0.4302,
+  "training_time_seconds": 870.9,
+  "model_size_mb": 5.94,
+  "test_metrics": {
+    "accuracy": 0.8333333333333334,
+    "macro_f1": 0.8332853665370907,
+    "weighted_f1": 0.8292188227922451,
+    "macro_precision": 0.8393873100831174,
+    "macro_recall": 0.8378490764341957,
+    "baseline_majority_acc": 0.2946859903381642,
+    "confusion_matrix": [
+      [
+        101,
+        6,
+        0,
+        0
+      ],
+      [
+        19,
+        95,
+        8,
+        0
+      ],
+      [
+        6,
+        16,
+        65,
+        11
+      ],
+      [
+        0,
+        1,
+        2,
+        84
+      ]
+    ],
+    "per_class": {
+      "overripe": {
+        "precision": 0.8015873015873016,
+        "recall": 0.9439252336448598,
+        "f1-score": 0.8669527896995708,
+        "support": 107.0
+      },
+      "ripe": {
+        "precision": 0.8050847457627118,
+        "recall": 0.7786885245901639,
+        "f1-score": 0.7916666666666666,
+        "support": 122.0
+      },
+      "semi_ripe": {
+        "precision": 0.8666666666666667,
+        "recall": 0.6632653061224489,
+        "f1-score": 0.7514450867052023,
+        "support": 98.0
+      },
+      "unripe": {
+        "precision": 0.8842105263157894,
+        "recall": 0.9655172413793104,
+        "f1-score": 0.9230769230769231,
+        "support": 87.0
+      },
+      "accuracy": 0.8333333333333334,
+      "macro avg": {
+        "precision": 0.8393873100831174,
+        "recall": 0.8378490764341957,
+        "f1-score": 0.8332853665370907,
+        "support": 414.0
+      },
+      "weighted avg": {
+        "precision": 0.8353860612939592,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8292188227922451,
+        "support": 414.0
+      }
+    },
+    "avg_latency_ms": 8.4
+  },
+  "hardware": "CPU (manageable batches, low overhead)"
+}

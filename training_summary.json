@@ -1,0 +1,140 @@
+{
+  "model_version": "v1.1",
+  "architecture": "mobilenet_v3_small",
+  "timestamp": "2026-10-11T02:40:52.600374",
+  "train_count": 64,
+  "val_count": 16,
+  "test_count": 16,
+  "total_images": 96,
+  "class_names": [
+    "nearly_ripe",
+    "overripe",
+    "ripe",
+    "unripe",
+    "very_ripe",
+    "very_unripe"
+  ],
+  "class_to_idx": {
+    "nearly_ripe": 0,
+    "overripe": 1,
+    "ripe": 2,
+    "unripe": 3,
+    "very_ripe": 4,
+    "very_unripe": 5
+  },
+  "best_epoch": 1,
+  "best_val_loss": 0.0,
+  "training_time_seconds": 0.0,
+  "model_size_mb": 5.94,
+  "test_metrics": {
+    "accuracy": 0.5,
+    "macro_f1": 0.34700854700854705,
+    "weighted_f1": 0.33717948717948715,
+    "macro_precision": 0.26851851851851855,
+    "macro_recall": 0.5,
+    "baseline_majority_acc": 0.25,
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "per_class": {
+      "nearly_ripe": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 2.0
+      },
+      "overripe": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "ripe": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "unripe": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "very_ripe": {
+        "precision": 0.4444444444444444,
+        "recall": 1.0,
+        "f1-score": 0.6153846153846154,
+        "support": 4.0
+      },
+      "very_unripe": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "accuracy": 0.5,
+      "macro avg": {
+        "precision": 0.26851851851851855,
+        "recall": 0.5,
+        "f1-score": 0.34700854700854705,
+        "support": 16.0
+      },
+      "weighted avg": {
+        "precision": 0.2569444444444444,
+        "recall": 0.5,
+        "f1-score": 0.33717948717948715,
+        "support": 16.0
+      }
+    },
+    "avg_latency_ms": 13.99
+  },
+  "hardware": "CPU (manageable batches, low overhead)"
+}

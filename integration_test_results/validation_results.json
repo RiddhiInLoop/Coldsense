@@ -1,0 +1,747 @@
+{
+  "timestamp": "2026-10-11T13:40:59",
+  "model_path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\experiments\\ripeness_preserving_experiment\\models\\banana_ripeness_mobilenetv3.pt",
+  "preprocessing_check": {
+    "status": "ok",
+    "config": {
+      "experiment": "ripeness_preserving_experiment",
+      "img_size": 224,
+      "aspect_ratio_preserving": true,
+      "padding_fill": [
+        185,
+        185,
+        185
+      ],
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "hue_jitter_max": 0.02,
+      "random_erasing": false,
+      "random_grayscale": false,
+      "class_names": [
+        "overripe",
+        "ripe",
+        "semi_ripe",
+        "unripe"
+      ]
+    }
+  },
+  "weight_check": {
+    "status": "ok",
+    "info": {
+      "epoch": 6,
+      "val_acc": 0.8485639686684073,
+      "best_val_acc": "unknown",
+      "class_to_idx_in_checkpoint": {
+        "overripe": 0,
+        "ripe": 1,
+        "semi_ripe": 2,
+        "unripe": 3
+      }
+    }
+  },
+  "freshness_pipeline": {
+    "status": "loaded",
+    "model_version": "1.0.0",
+    "vision_extractor_present": true,
+    "integration_mode": "PARALLEL_INDEPENDENT"
+  },
+  "per_image": [
+    {
+      "index": 1,
+      "filename": "Ambon_Overripe_Top_0016.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Overripe\\Ambon_Overripe_Top_0016.jpg",
+      "manifest_class": "overripe",
+      "source": "bananaid_original",
+      "original_class": "Overripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "semi_ripe",
+        "confidence": 0.6015,
+        "probabilities": {
+          "overripe": 0.1491,
+          "ripe": 0.2414,
+          "semi_ripe": 0.6015,
+          "unripe": 0.008
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Green-to-yellow transition. Banana is ripening but not yet fully ripe.",
+        "inference_time_ms": 282.16,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": false,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 2,
+      "filename": "Ambon_Overripe_Left_0002.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Overripe\\Ambon_Overripe_Left_0002.jpg",
+      "manifest_class": "overripe",
+      "source": "bananaid_original",
+      "original_class": "Overripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "overripe",
+        "confidence": 0.9906,
+        "probabilities": {
+          "overripe": 0.9906,
+          "ripe": 0.0082,
+          "semi_ripe": 0.001,
+          "unripe": 0.0002
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Heavily spotted or brown peel. Banana is overripe; use immediately or for baking.",
+        "inference_time_ms": 76.13,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 3,
+      "filename": "Overripe_19.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Overripe\\Overripe_19.jpg",
+      "manifest_class": "overripe",
+      "source": "bananaimagebd_original",
+      "original_class": "Overripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "overripe",
+        "confidence": 0.9993,
+        "probabilities": {
+          "overripe": 0.9993,
+          "ripe": 0.0004,
+          "semi_ripe": 0.0002,
+          "unripe": 0.0001
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Heavily spotted or brown peel. Banana is overripe; use immediately or for baking.",
+        "inference_time_ms": 20.25,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 4,
+      "filename": "Overripe_170.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Overripe\\Overripe_170.jpg",
+      "manifest_class": "overripe",
+      "source": "bananaimagebd_original",
+      "original_class": "Overripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "overripe",
+        "confidence": 0.9994,
+        "probabilities": {
+          "overripe": 0.9994,
+          "ripe": 0.0003,
+          "semi_ripe": 0.0002,
+          "unripe": 0.0001
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Heavily spotted or brown peel. Banana is overripe; use immediately or for baking.",
+        "inference_time_ms": 20.98,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 5,
+      "filename": "Cavendish_Ripe_Right_0014.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Ripe\\Cavendish_Ripe_Right_0014.jpg",
+      "manifest_class": "ripe",
+      "source": "bananaid_original",
+      "original_class": "Ripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "ripe",
+        "confidence": 0.9939,
+        "probabilities": {
+          "overripe": 0.0054,
+          "ripe": 0.9939,
+          "semi_ripe": 0.0006,
+          "unripe": 0.0001
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Predominantly yellow. Banana is at peak ripeness \u2014 best for eating.",
+        "inference_time_ms": 19.93,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 6,
+      "filename": "Ambon_Ripe_Top_0017.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Ripe\\Ambon_Ripe_Top_0017.jpg",
+      "manifest_class": "ripe",
+      "source": "bananaid_original",
+      "original_class": "Ripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "ripe",
+        "confidence": 0.4968,
+        "probabilities": {
+          "overripe": 0.0075,
+          "ripe": 0.4968,
+          "semi_ripe": 0.4289,
+          "unripe": 0.0668
+        },
+        "low_confidence": true,
+        "warning": "Low confidence (49.7%). Banana may be visually transitional between 'ripe' and 'semi_ripe'. Manual inspection recommended.",
+        "description": "Predominantly yellow. Banana is at peak ripeness \u2014 best for eating.",
+        "inference_time_ms": 18.73,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": true,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 7,
+      "filename": "Ripe_118.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Ripe\\Ripe_118.jpg",
+      "manifest_class": "ripe",
+      "source": "bananaimagebd_original",
+      "original_class": "Ripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "ripe",
+        "confidence": 0.9999,
+        "probabilities": {
+          "overripe": 0.0,
+          "ripe": 0.9999,
+          "semi_ripe": 0.0001,
+          "unripe": 0.0
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Predominantly yellow. Banana is at peak ripeness \u2014 best for eating.",
+        "inference_time_ms": 16.21,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 8,
+      "filename": "Ripe_80.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Ripe\\Ripe_80.jpg",
+      "manifest_class": "ripe",
+      "source": "bananaimagebd_original",
+      "original_class": "Ripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "ripe",
+        "confidence": 1.0,
+        "probabilities": {
+          "overripe": 0.0,
+          "ripe": 1.0,
+          "semi_ripe": 0.0,
+          "unripe": 0.0
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Predominantly yellow. Banana is at peak ripeness \u2014 best for eating.",
+        "inference_time_ms": 14.31,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 9,
+      "filename": "Ambon_Half_Ripe_Right_0019.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Half_Ripe\\Ambon_Half_Ripe_Right_0019.jpg",
+      "manifest_class": "semi_ripe",
+      "source": "bananaid_original",
+      "original_class": "Half_Ripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "overripe",
+        "confidence": 0.858,
+        "probabilities": {
+          "overripe": 0.858,
+          "ripe": 0.1331,
+          "semi_ripe": 0.0079,
+          "unripe": 0.0009
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Heavily spotted or brown peel. Banana is overripe; use immediately or for baking.",
+        "inference_time_ms": 23.53,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": false,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 10,
+      "filename": "Saba_Half_Ripe_Bottom_0008.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Half_Ripe\\Saba_Half_Ripe_Bottom_0008.jpg",
+      "manifest_class": "semi_ripe",
+      "source": "bananaid_original",
+      "original_class": "Half_Ripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "semi_ripe",
+        "confidence": 0.9308,
+        "probabilities": {
+          "overripe": 0.0007,
+          "ripe": 0.0684,
+          "semi_ripe": 0.9308,
+          "unripe": 0.0001
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Green-to-yellow transition. Banana is ripening but not yet fully ripe.",
+        "inference_time_ms": 17.41,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 11,
+      "filename": "Semi_ripe_13.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Semi-ripe\\Semi_ripe_13.jpg",
+      "manifest_class": "semi_ripe",
+      "source": "bananaimagebd_original",
+      "original_class": "Semi-ripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "semi_ripe",
+        "confidence": 0.9754,
+        "probabilities": {
+          "overripe": 0.0024,
+          "ripe": 0.0048,
+          "semi_ripe": 0.9754,
+          "unripe": 0.0174
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Green-to-yellow transition. Banana is ripening but not yet fully ripe.",
+        "inference_time_ms": 14.44,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 12,
+      "filename": "Semi_ripe_127.jpeg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Semi-ripe\\Semi_ripe_127.jpeg",
+      "manifest_class": "semi_ripe",
+      "source": "bananaimagebd_original",
+      "original_class": "Semi-ripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "semi_ripe",
+        "confidence": 0.9932,
+        "probabilities": {
+          "overripe": 0.0,
+          "ripe": 0.005,
+          "semi_ripe": 0.9932,
+          "unripe": 0.0018
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Green-to-yellow transition. Banana is ripening but not yet fully ripe.",
+        "inference_time_ms": 14.12,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 13,
+      "filename": "Ambon_Unripe_Right_0001.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Unripe\\Ambon_Unripe_Right_0001.jpg",
+      "manifest_class": "unripe",
+      "source": "bananaid_original",
+      "original_class": "Unripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "unripe",
+        "confidence": 0.6841,
+        "probabilities": {
+          "overripe": 0.0007,
+          "ripe": 0.0086,
+          "semi_ripe": 0.3066,
+          "unripe": 0.6841
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Fully or mostly green. Banana is not ready for eating.",
+        "inference_time_ms": 14.39,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 14,
+      "filename": "Cavendish_Unripe_Bottom_0007.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Unripe\\Cavendish_Unripe_Bottom_0007.jpg",
+      "manifest_class": "unripe",
+      "source": "bananaid_original",
+      "original_class": "Unripe",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "unripe",
+        "confidence": 0.9992,
+        "probabilities": {
+          "overripe": 0.0,
+          "ripe": 0.0001,
+          "semi_ripe": 0.0006,
+          "unripe": 0.9992
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Fully or mostly green. Banana is not ready for eating.",
+        "inference_time_ms": 19.52,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 15,
+      "filename": "Green_194.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Green\\Green_194.jpg",
+      "manifest_class": "unripe",
+      "source": "bananaimagebd_original",
+      "original_class": "Green",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "unripe",
+        "confidence": 0.8555,
+        "probabilities": {
+          "overripe": 0.0123,
+          "ripe": 0.0182,
+          "semi_ripe": 0.114,
+          "unripe": 0.8555
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Fully or mostly green. Banana is not ready for eating.",
+        "inference_time_ms": 14.57,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    },
+    {
+      "index": 16,
+      "filename": "Green_82.jpg",
+      "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Green\\Green_82.jpg",
+      "manifest_class": "unripe",
+      "source": "bananaimagebd_original",
+      "original_class": "Green",
+      "file_exists": true,
+      "ripeness": {
+        "status": "ok",
+        "predicted_class": "unripe",
+        "confidence": 0.998,
+        "probabilities": {
+          "overripe": 0.0,
+          "ripe": 0.0,
+          "semi_ripe": 0.002,
+          "unripe": 0.998
+        },
+        "low_confidence": false,
+        "warning": null,
+        "description": "Fully or mostly green. Banana is not ready for eating.",
+        "inference_time_ms": 14.52,
+        "model_version": "ripeness_preserving_experiment_v1.2",
+        "error": null
+      },
+      "freshness": {
+        "error": "INVALID_INPUT",
+        "message": "Cannot estimate shelf life: both 'harvest_date' and 'manufacturing_date' are missing. At least one chronological date is required when verified expiry is not supplied.",
+        "status": "FAILED"
+      },
+      "checks": {
+        "file_exists": true,
+        "ripeness_status_ok": true,
+        "prediction_matches_manifest": true,
+        "low_confidence": false,
+        "schema_valid": true,
+        "adapter_status_ok": true,
+        "adapter_has_ripeness": true,
+        "freshness_key_present": true
+      }
+    }
+  ],
+  "summary": {
+    "total_images": 16,
+    "ripeness_correct": 14,
+    "ripeness_accuracy_on_sample": 0.875,
+    "per_class_accuracy": {
+      "overripe": 0.75,
+      "ripe": 1.0,
+      "semi_ripe": 0.75,
+      "unripe": 1.0
+    },
+    "class_counts": {
+      "overripe": {
+        "correct": 3,
+        "total": 4
+      },
+      "ripe": {
+        "correct": 4,
+        "total": 4
+      },
+      "semi_ripe": {
+        "correct": 3,
+        "total": 4
+      },
+      "unripe": {
+        "correct": 4,
+        "total": 4
+      }
+    },
+    "freshness_pipeline_status": "loaded",
+    "integration_mode": "PARALLEL_INDEPENDENT",
+    "harvest_date_provided": false,
+    "ground_truth_expiry_available": false
+  }
+}

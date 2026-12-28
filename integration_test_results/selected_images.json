@@ -1,0 +1,114 @@
+[
+  {
+    "manifest_class": "overripe",
+    "source": "bananaid_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Overripe\\Ambon_Overripe_Top_0016.jpg",
+    "original_class": "Overripe",
+    "filename": "Ambon_Overripe_Top_0016.jpg"
+  },
+  {
+    "manifest_class": "overripe",
+    "source": "bananaid_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Overripe\\Ambon_Overripe_Left_0002.jpg",
+    "original_class": "Overripe",
+    "filename": "Ambon_Overripe_Left_0002.jpg"
+  },
+  {
+    "manifest_class": "overripe",
+    "source": "bananaimagebd_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Overripe\\Overripe_19.jpg",
+    "original_class": "Overripe",
+    "filename": "Overripe_19.jpg"
+  },
+  {
+    "manifest_class": "overripe",
+    "source": "bananaimagebd_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Overripe\\Overripe_170.jpg",
+    "original_class": "Overripe",
+    "filename": "Overripe_170.jpg"
+  },
+  {
+    "manifest_class": "ripe",
+    "source": "bananaid_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Ripe\\Cavendish_Ripe_Right_0014.jpg",
+    "original_class": "Ripe",
+    "filename": "Cavendish_Ripe_Right_0014.jpg"
+  },
+  {
+    "manifest_class": "ripe",
+    "source": "bananaid_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Ripe\\Ambon_Ripe_Top_0017.jpg",
+    "original_class": "Ripe",
+    "filename": "Ambon_Ripe_Top_0017.jpg"
+  },
+  {
+    "manifest_class": "ripe",
+    "source": "bananaimagebd_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Ripe\\Ripe_118.jpg",
+    "original_class": "Ripe",
+    "filename": "Ripe_118.jpg"
+  },
+  {
+    "manifest_class": "ripe",
+    "source": "bananaimagebd_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Ripe\\Ripe_80.jpg",
+    "original_class": "Ripe",
+    "filename": "Ripe_80.jpg"
+  },
+  {
+    "manifest_class": "semi_ripe",
+    "source": "bananaid_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Half_Ripe\\Ambon_Half_Ripe_Right_0019.jpg",
+    "original_class": "Half_Ripe",
+    "filename": "Ambon_Half_Ripe_Right_0019.jpg"
+  },
+  {
+    "manifest_class": "semi_ripe",
+    "source": "bananaid_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Half_Ripe\\Saba_Half_Ripe_Bottom_0008.jpg",
+    "original_class": "Half_Ripe",
+    "filename": "Saba_Half_Ripe_Bottom_0008.jpg"
+  },
+  {
+    "manifest_class": "semi_ripe",
+    "source": "bananaimagebd_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Semi-ripe\\Semi_ripe_13.jpg",
+    "original_class": "Semi-ripe",
+    "filename": "Semi_ripe_13.jpg"
+  },
+  {
+    "manifest_class": "semi_ripe",
+    "source": "bananaimagebd_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Semi-ripe\\Semi_ripe_127.jpeg",
+    "original_class": "Semi-ripe",
+    "filename": "Semi_ripe_127.jpeg"
+  },
+  {
+    "manifest_class": "unripe",
+    "source": "bananaid_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Unripe\\Ambon_Unripe_Right_0001.jpg",
+    "original_class": "Unripe",
+    "filename": "Ambon_Unripe_Right_0001.jpg"
+  },
+  {
+    "manifest_class": "unripe",
+    "source": "bananaid_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaid_original_ripeness\\Banana Ripeness Classification Dataset\\Unripe\\Cavendish_Unripe_Bottom_0007.jpg",
+    "original_class": "Unripe",
+    "filename": "Cavendish_Unripe_Bottom_0007.jpg"
+  },
+  {
+    "manifest_class": "unripe",
+    "source": "bananaimagebd_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Green\\Green_194.jpg",
+    "original_class": "Green",
+    "filename": "Green_194.jpg"
+  },
+  {
+    "manifest_class": "unripe",
+    "source": "bananaimagebd_original",
+    "path": "D:\\MRUDULA\\Projects\\AI Banana dataset model\\data\\raw\\bananaimagebd_original_ripeness\\Banana Ripeness Detection Dataset\\Green\\Green_82.jpg",
+    "original_class": "Green",
+    "filename": "Green_82.jpg"
+  }
+]

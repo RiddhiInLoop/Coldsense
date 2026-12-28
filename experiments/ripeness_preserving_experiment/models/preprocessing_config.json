@@ -1,0 +1,29 @@
+{
+  "experiment": "ripeness_preserving_experiment",
+  "img_size": 224,
+  "aspect_ratio_preserving": true,
+  "padding_fill": [
+    185,
+    185,
+    185
+  ],
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "hue_jitter_max": 0.02,
+  "random_erasing": false,
+  "random_grayscale": false,
+  "class_names": [
+    "overripe",
+    "ripe",
+    "semi_ripe",
+    "unripe"
+  ]
+}

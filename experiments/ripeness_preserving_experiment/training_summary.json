@@ -1,0 +1,95 @@
+{
+  "experiment": "ripeness_preserving_experiment",
+  "model_version": "v1.2",
+  "architecture": "mobilenet_v3_small",
+  "timestamp": "2026-10-11T13:14:23.598370",
+  "train_count": 1981,
+  "val_count": 383,
+  "test_count": 414,
+  "total_images": 2778,
+  "class_names": [
+    "overripe",
+    "ripe",
+    "semi_ripe",
+    "unripe"
+  ],
+  "class_to_idx": {
+    "overripe": 0,
+    "ripe": 1,
+    "semi_ripe": 2,
+    "unripe": 3
+  },
+  "test_metrics": {
+    "accuracy": 0.8599033816425121,
+    "macro_f1": 0.8631237142542284,
+    "weighted_f1": 0.8574780540019831,
+    "macro_precision": 0.8640981161695447,
+    "macro_recall": 0.8690293124059534,
+    "baseline_majority_acc": 0.2946859903381642,
+    "confusion_matrix": [
+      [
+        102,
+        3,
+        2,
+        0
+      ],
+      [
+        19,
+        89,
+        14,
+        0
+      ],
+      [
+        4,
+        8,
+        80,
+        6
+      ],
+      [
+        0,
+        0,
+        2,
+        85
+      ]
+    ],
+    "per_class": {
+      "overripe": {
+        "precision": 0.816,
+        "recall": 0.9532710280373832,
+        "f1-score": 0.8793103448275862,
+        "support": 107.0
+      },
+      "ripe": {
+        "precision": 0.89,
+        "recall": 0.7295081967213115,
+        "f1-score": 0.8018018018018018,
+        "support": 122.0
+      },
+      "semi_ripe": {
+        "precision": 0.8163265306122449,
+        "recall": 0.8163265306122449,
+        "f1-score": 0.8163265306122449,
+        "support": 98.0
+      },
+      "unripe": {
+        "precision": 0.9340659340659341,
+        "recall": 0.9770114942528736,
+        "f1-score": 0.9550561797752809,
+        "support": 87.0
+      },
+      "accuracy": 0.8599033816425121,
+      "macro avg": {
+        "precision": 0.8640981161695447,
+        "recall": 0.8690293124059534,
+        "f1-score": 0.8631237142542284,
+        "support": 414.0
+      },
+      "weighted avg": {
+        "precision": 0.8626950151297976,
+        "recall": 0.8599033816425121,
+        "f1-score": 0.8574780540019831,
+        "support": 414.0
+      }
+    }
+  }
+}

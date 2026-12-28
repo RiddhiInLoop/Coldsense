@@ -1,0 +1,43 @@
+{
+  "experiment_name": "ripeness_preserving_experiment",
+  "source_experiment": "weighted_loss_experiment",
+  "date_created": "2026-10-11",
+  "architecture": "mobilenet_v3_small",
+  "canvas_size": [224, 224],
+  "aspect_ratio_preserving": true,
+  "padding_fill_rgb": [185, 185, 185],
+  "augmentation": {
+    "random_horizontal_flip": 0.5,
+    "random_vertical_flip": 0.2,
+    "random_rotation_degrees": 15,
+    "random_rotation_fill": [185, 185, 185],
+    "color_jitter": {
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "saturation": 0.2,
+      "hue": 0.02
+    },
+    "random_erasing": false,
+    "random_grayscale": false
+  },
+  "initialization": {
+    "method": "load_saved_weights",
+    "init_weights_file": "init_weights/weighted_loss_best_mobilenetv3.pt"
+  },
+  "training": {
+    "seed": 42,
+    "batch_size": 8,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.0001,
+    "weighted_loss": true,
+    "planned_epochs": 8,
+    "scheduler": "CosineAnnealingLR"
+  },
+  "dataset": {
+    "manifest_file": "data_manifest_v2.csv",
+    "classes": ["overripe", "ripe", "semi_ripe", "unripe"],
+    "train_count": 1981,
+    "val_count": 383,
+    "test_count": 414
+  }
+}

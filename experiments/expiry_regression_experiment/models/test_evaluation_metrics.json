@@ -1,0 +1,35 @@
+{
+  "test_samples": 24,
+  "test_bananas": [
+    10,
+    11,
+    12
+  ],
+  "test_mae_days": 0.2436,
+  "test_rmse_days": 0.3037,
+  "test_bias_days": 0.0835,
+  "test_max_error_days": 0.5663,
+  "baseline_mae_days": 2.0,
+  "baseline_rmse_days": 2.2913,
+  "mae_reduction_percent": 87.82,
+  "val_mae_days": 0.2488,
+  "per_banana_metrics": {
+    "banana_10": {
+      "count": 8,
+      "mae_days": 0.293,
+      "rmse_days": 0.338
+    },
+    "banana_11": {
+      "count": 8,
+      "mae_days": 0.148,
+      "rmse_days": 0.211
+    },
+    "banana_12": {
+      "count": 8,
+      "mae_days": 0.29,
+      "rmse_days": 0.344
+    }
+  },
+  "checkpoint": "banana_expiry_mobilenetv3.pt",
+  "best_epoch": 30
+}

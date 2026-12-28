@@ -1,0 +1,41 @@
+{
+  "total_files_in_dir": 97,
+  "total_image_files": 97,
+  "valid_images": 97,
+  "corrupt_images": 0,
+  "exact_duplicates": 0,
+  "excluded_total": 1,
+  "included_total": 96,
+  "class_counts_before": {
+    "very_unripe": 12,
+    "unripe": 12,
+    "nearly_ripe": 12,
+    "ripe": 24,
+    "very_ripe": 24,
+    "overripe": 12
+  },
+  "class_counts_after": {
+    "very_unripe": 12,
+    "unripe": 12,
+    "nearly_ripe": 12,
+    "ripe": 24,
+    "very_ripe": 24,
+    "overripe": 12
+  },
+  "leakage_detected": false,
+  "cross_split_bananas": [],
+  "banana_groups": {
+    "1": 8,
+    "10": 8,
+    "11": 8,
+    "12": 8,
+    "2": 8,
+    "3": 8,
+    "4": 8,
+    "5": 8,
+    "6": 8,
+    "7": 8,
+    "8": 8,
+    "9": 8
+  }
+}

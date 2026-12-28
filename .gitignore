@@ -1,0 +1,33 @@
+# Raw downloaded datasets (~1.05 GB — exceeds GitHub limits; re-download via Kaggle/Mendeley)
+data/raw/
+
+# Intermediate training resume checkpoints & redundant backups
+checkpoints/
+experiments/**/checkpoints/
+experiments/**/backup_*/
+
+# Byte-compiled / optimized / Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments & local tooling
+.env
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

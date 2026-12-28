@@ -1,0 +1,14 @@
+{
+  "experiment_name": "expiry_regression_experiment",
+  "epochs_run": 30,
+  "best_epoch": 30,
+  "best_val_mae": 0.2488124817609787,
+  "baseline_val_mae": 2.0,
+  "train_samples": 56,
+  "val_samples": 16,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "batch_size": 8,
+  "seed": 42,
+  "pretrained_source": "banana_ripeness_mobilenetv3.pt"
+}
